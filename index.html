@@ -639,10 +639,10 @@
       </div>
     </section>
 
-    <!-- ================= AI MODEL v0.4 ================= -->
+    <!-- ================= AI MODEL v0.5 ================= -->
     <section id="model">
       <div class="wrap">
-        <h2>مدل هوش مصنوعی اروند v0.4 — چطور ساخته شد؟</h2>
+        <h2>مدل هوش مصنوعی اروند v0.5 — چطور ساخته شد؟</h2>
         <p class="sec-sub">پشت این نسخه از MVP، یک مدل واقعی و آموزش‌دیده قرار گرفته است — نه یک مدل زبانی مولد. مدل اروند سه لایه دارد و هر لایه دقیقاً همان کاری را می‌کند که در مقالات مرجع این حوزه انجام شده است:</p>
         <div class="grid3">
           <div class="card">
@@ -665,13 +665,14 @@
         <div style="height:22px"></div>
         <div class="grid2">
           <div class="card">
-            <h3>کارنامه صادقانه مدل v0.4 (دارو–دارو)</h3>
+            <h3>کارنامه صادقانه مدل v0.5 (دارو–دارو)</h3>
             <p>اعتبارسنجی متقاطع ۵-fold روی ۱۴۹٬۸۷۸ جفت دارویی دیتاست ZhangDDI:</p>
             <div class="chips">
               <span>AUC: ‏۰٫۹۵۶</span><span>AUPRC: ‏۰٫۹۲۷</span><span>دقت (Accuracy): ‏۰٫۸۳۸</span><span>صحت (Precision): ‏۰٫۸۳۹</span><span>یادآوری: ۰٫۸۳۸</span><span>F1: ‏۰٫۸۳۸</span>
             </div>
             <p>v0.1 (رگرسیون لجستیک روی ۸ فیچر): AUC ‏۰٫۶۹۹، یادآوری ۰٫۲۱۹ → v0.2 (LightGBM با فیچرهای گراف): AUC ‏۰٫۹۵۶، یادآوری ۰٫۸۳۸.</p>
-            <p>نسخه ۰٫۳ همان مدل، همان ابرپارامترها و همان اعداد اعتبارسنجی ۵-fold نسخه ۰٫۲ است؛ فقط پوشش جفت‌ها از ۲۸ جفت (۸ دارو) به ۵۹۵ جفت (۳۵ دارو) گسترش یافته است — اعتبارسنجی متقاطع دوباره اجرا نشده است.</p>
+            <p>نسخه ۰٫۳ همان مدل، همان ابرپارامترها و همان اعداد اعتبارسنجی ۵-fold نسخه ۰٫۲ است؛ فقط پوشش جفت‌ها از ۲۸ جفت (۸ دارو) به ۵۹۵ جفت (۳۵ دارو) گسترش یافته است — اعتبارسنجی متقاطع دوباره اجرا نشده است.
+            <p>مدل C (نسخه ۰٫۵ — فیچرهای جهانی برای داروهای خارج از فضای آموزشی: اثرانگشت مولکولی، توصیف‌گرها، ATC، عوارض جانبی): اعتبارسنجی ۵-fold ‏AUC ‏۰٫۸۱۳ و یادآوری ۰٫۶۸۱، ولی drug-holdout (داروهای کاملاً نادیده) ‏AUC ‏۰٫۷۰۱ — زیر حد نصاب ۰٫۷۵، پس منتشر نشد و احتمال‌هایش در صفحه نیست؛ ۱۷ جفت دارو–دارو صادقانه «داده ناکافی» می‌مانند.</p></p>
             <p>اعتبارسنجی متقابل با DDInter: مدل ۱۳۹ از ۱۳۹ تداخل ثبت‌شده DDInter را برای این ۳۵ دارو شناسایی کرد — اما مدل برای هر ۵۹۵ جفت احتمال بالای ۰٫۵ می‌دهد (۵۹۳ جفت در ZhangDDI تداخل ثبت‌شده دارند؛ کمترین احتمال ۰٫۶۱۷)، پس این عدد به‌تنهایی قدرت تفکیک مدل را نشان نمی‌دهد.</p>
             <p>بهبود اصلی از فیچرهای گراف آمد: درجه هر دارو در گراف تداخل + امبدینگ طیفی گراف (روش گراف‌محور به سبک Decagon). GNN کامل آموزش داده نشد چون به GPU و بک‌اند نیاز دارد و در سایت استاتیک اجرا نمی‌شود؛ امبدینگ طیفی همان ایده گرافی را با ابزار سبک پیاده می‌کند.</p>
             <p>نامزدهای آزمایش‌شده:</p>
@@ -687,9 +688,11 @@
             <ul class="limits">
               <li>احتمال‌ها ازپیش‌محاسبه‌شده‌اند چون مدل درختی LightGBM در مرورگر اجرا نمی‌شود؛ عدد نمایش‌داده‌شده خروجی مدل آموزش‌دیده روی کل داده است.</li>
               <li>دوز در هیچ مدل یادگیری ماشینی دنیا ورودی نیست — تمایز اروند همان قاعده دوزمحور لایه اول است.</li>
-              <li>پوشش گیاه–گیاه بسیار نازک است: در این نسخه فقط یک جفت مستند (سیر × زنجبیل) داریم و بقیه صادقانه «داده ناکافی» می‌خورند.</li>
-              <li>۱۵ دارو از ۵۰ دارو همچنان خارج از فضای آموزشی مدل‌اند — وارفارین، دیگوکسین، لیتیوم، سیکلوسپورین، آمیودارون، آتورواستاتین، کلوپیدوگرل، متوترکسات، کتوکونازول، کلاریترومایسین، ریفامپین، تاکرولیموس، رزوواستاتین، سرترالین و لووتیروکسین؛ برای آن‌ها فقط DDInter + قاعده دوز + مکانیسم حاکم است و مدل ۳۵ دارو را پوشش می‌دهد.</li>
-              <li>جست‌وجوی DDInter در این نسخه فقط از ۸ فایل قابل‌دانلود DDInter 1.0 می‌آید: ۸۲۹ جفت از ۱٬۲۲۵ جفت ممکن (۳۹۸ جفت با شدت مشخص، ۴۳۱ جفت با شدت نامشخص، ۳۹۶ جفت اصلاً در فایل‌ها نیست) — فایل‌ها تداخل‌های واقعی را جا می‌اندازند (مثلاً دیگوکسین × وراپامیل)، پس «ثبت نشده» هرگز به‌معنای بی‌خطر بودن نیست.</li>
+              <li>پوشش گیاه–گیاه: فقط یک جفت مستند (سیر × زنجبیل) داریم؛ بقیه ترکیب‌ها با مکانیسم مشترک (مهار/القای یک آنزیم یا ناقل، یا برچسب PD مشترک) حکم می‌گیرند و ۴۰۵ از ۱٬۲۲۵ جفت هنوز «داده ناکافی» می‌خورند — برای آن‌ها هیچ مکانیسم مشترکی در داده‌های تأییدشده نیست. (در نسخه ۰٫۴ یک باگ باعث می‌شد ۷۵ جفت به‌اشتباه مکانیسم مشترک نشان دهند؛ در ۰٫۵ اصلاح شد.)</li>
+              <li>۱۵ دارو از ۵۰ دارو همچنان خارج از فضای آموزشی مدل‌اند — وارفارین، دیگوکسین، لیتیوم، سیکلوسپورین، آمیودارون، آتورواستاتین، کلوپیدوگرل، متوترکسات، کتوکونازول، کلاریترومایسین، ریفامپین، تاکرولیموس، رزوواستاتین، سرترالین و لووتیروکسین؛ برای آن‌ها فقط DDInter + قاعده دوز + مکانیسم حاکم است و مدل ۳۵ دارو را پوشش می‌دهد.
+              <li>گیاه–دارو: ۱٬۰۶۲ از ۲٬۵۰۰ جفت هنوز «داده ناکافی» می‌خورند (۴۲٫۵٪) — بیشتر گیاهان فقط ۱ تا ۳ اثر تأییدشده دارند و جفت‌های باقی‌مانده نه تداخل مستندی دارند نه مکانیسمی؛ رساندن این عدد به زیر ۱۰٪ بدون جعل داده ممکن نیست.</li>
+              <li>مدل C (فیچرهای جهانی برای داروهای خارج از فضا) ساخته و اعتبارسنجی شد ولی منتشر نشد: در اعتبارسنجی drug-holdout ‏AUC ‏۰٫۷۰۱ بود، زیر حد نصاب ۰٫۷۵؛ پس ۱۷ جفت دارو–دارو (۱۳ جفت لیتیوم) صادقانه «داده ناکافی» می‌مانند و احتمال‌های مدل C در صفحه نیامده‌اند.</li></li>
+              <li>جست‌وجوی DDInter در این نسخه از ۸ فایل قابل‌دانلود DDInter 1.0 + بررسی زنده وب‌سایت DDInter می‌آید: ۹۷۱ جفت از ۱٬۲۲۵ جفت ممکن (۹۸ Major، ۳۳۷ Moderate، ۵۸ Minor، ۴۷۸ Unknown) — فایل‌های دانلودی تداخل‌های واقعی را جا می‌اندازند (دیگوکسین × وراپامیل در فایل‌ها نبود و در وب‌سایت Moderate ثبت شده است)، پس «ثبت نشده» هرگز به‌معنای بی‌خطر بودن نیست.</li>
               <li>پوشش گیاهی به ۵۰ گیاه رسید (۳۷ تأییدشده، ۱۳ ناقص)؛ سه گیاه بدون هدف CYP تأییدشده حذف شدند (هل، گشنیز، آویشن معمولی) و آویشن شیرازی و گل‌گاوزبان ایرانی — پرمصرف‌ترین گیاهان کوهورت فسا — اضافه شدند.</li>
               <li>ترکیب و آماده‌سازی نهایی دیتاست‌ها به تیم بعدی سپرده شده و در این نسخه انجام نشده است؛ این نسخه با همان داده‌های تأییدشده پژوهش کار می‌کند.</li>
               <li>GNN کامل آموزش داده نشد؛ به‌جای آن امبدینگ طیفی گراف به‌کار رفته است.</li>
@@ -760,7 +763,7 @@
         <div style="height:14px"></div>
         <blockquote class="big-quote">
           <p>«حدود یک‌سوم بیماران مصرف‌کننده داروهای حساسی مثل وارفارین، هم‌زمان گیاه دارویی مصرف می‌کنند؛ اما در بررسی زنده ۱۰ ابزار ایرانی و ۵ مرجع جهانی دیدیم هیچ سامانه‌ای گیاهان بومی ایران را با تخمین خطر وابسته به دوز ترکیب نکرده است. یک فنجان چای سبزِ پایدار با وارفارین معمولاً بی‌خطر است، اما مصرف حجیم و ناگهانی آن INR بیمار را سقوط می‌دهد؛ شیرین‌بیان در دوز بالا با افت پتاسیم، دیگوکسین را سمی می‌کند.</p>
-          <p>اروند ابزار تصمیم‌یار بومی و دوزمحور ویژه داروسازان و پزشکان است، نه جایگزین درمانگر. مدل هوش مصنوعی v0.4 هم پشت MVP نشست: LightGBM آموزش‌دیده روی ZhangDDI با AUC ‏۰٫۹۵۶ و یادآوری ۰٫۸۳۸ — حالا ۵۰ دارو و ۵۰ گیاه، با ۵۹۵ جفت ازپیش‌محاسبه‌شده برای ۳۵ دارو و لایه‌های حکم مبتنی بر مکانیسم برای ترکیب‌هایی که رکورد مستند ندارند؛ هنوز حدود ۱۶٪ تداخل‌های واقعی را از دست می‌دهد، پس جست‌وجوی DDInter و قواعد مستند حاکم‌اند. دو چالش اصلی را هم می‌شناسیم: دمنوش فله‌ای استاندارد نیست و شواهد گیاه با گیاه محدود است؛ برای همین اروند به‌جای پاسخ قطعی، بازه احتیاطی خطر، سطح شواهد و هشدار آستانه دوز نشان می‌دهد.»</p>
+          <p>اروند ابزار تصمیم‌یار بومی و دوزمحور ویژه داروسازان و پزشکان است، نه جایگزین درمانگر. مدل هوش مصنوعی v0.5 هم پشت MVP نشست: LightGBM آموزش‌دیده روی ZhangDDI با AUC ‏۰٫۹۵۶ و یادآوری ۰٫۸۳۸ — حالا ۵۰ دارو و ۵۰ گیاه، با ۵۹۵ جفت ازپیش‌محاسبه‌شده برای ۳۵ دارو و لایه‌های حکم مبتنی بر مکانیسم (آنزیم + ترانسپورتر + برچسب PD) برای ترکیب‌هایی که رکورد مستند ندارند؛ هنوز حدود ۱۶٪ تداخل‌های واقعی را از دست می‌دهد، پس جست‌وجوی DDInter و قواعد مستند حاکم‌اند. دو چالش اصلی را هم می‌شناسیم: دمنوش فله‌ای استاندارد نیست و شواهد گیاه با گیاه محدود است؛ برای همین اروند به‌جای پاسخ قطعی، بازه احتیاطی خطر، سطح شواهد و هشدار آستانه دوز نشان می‌دهد.»</p>
         </blockquote>
         <div style="height:22px"></div>
         <div class="grid2">
@@ -833,9 +836,9 @@
       document.getElementById('herbSel').addEventListener('change', updateAmountHint);
       updateAmountHint();
 
-      // ---------- Arvand AI model data v0.4 (embedded verbatim) ----------
+      // ---------- Arvand AI model data v0.5 (embedded verbatim) ----------
       var MODEL_DATA = {
-  "version": "0.4",
+  "version": "0.5",
   "drugs": [
    {
     "en": "Warfarin",
@@ -2522,7 +2525,13 @@
     "pd": [
      "BLEED"
     ],
-    "note": "S-وارفارین عمدتاً CYP2C9؛ R-وارفارین CYP1A2 و CYP3A4 — برچسب FDA"
+    "note": "S-وارفارین عمدتاً CYP2C9؛ R-وارفارین CYP1A2 و CYP3A4 — برچسب FDA",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row; no verified transporter role"
+    }
    },
    "Digoxin": {
     "cyp": [
@@ -2533,14 +2542,28 @@
     "pd": [
      "BRADY"
     ],
-    "note": "سوبسترای P-gp؛ متابولیسم CYP ناچیز — برچسب FDA"
+    "note": "سوبسترای P-gp؛ متابولیسم CYP ناچیز — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (P-gp substrate); FDA label Lanoxin"
+    }
    },
    "Lithium": {
     "cyp": [],
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "بدون متابولیسم CYP؛ دفع کامل کلیوی — برچسب FDA"
+    "note": "بدون متابولیسم CYP؛ دفع کامل کلیوی — برچسب FDA",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA label: renal excretion unchanged; no transporter role"
+    }
    },
    "Cyclosporine": {
     "cyp": [
@@ -2564,14 +2587,38 @@
     ],
     "induces": [],
     "pd": [],
-    "note": "سوبسترای CYP3A4/3A5 و P-gp — برچسب FDA"
+    "note": "سوبسترای CYP3A4/3A5 و P-gp — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "BCRP",
+      "P-gp"
+     ],
+     "inhibitor": [
+      "BCRP",
+      "OATP1B1",
+      "OATP1B3",
+      "P-gp"
+     ],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (P-gp; BCRP; OATP1B1; OATP1B3 inhibitor); FDA label Neoral + DrugBank (P-gp, BCRP substrate)"
+    }
    },
    "Metformin": {
     "cyp": [],
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "بدون متابولیسم CYP؛ دفع کلیوی از مسیر OCT2/MATE — برچسب FDA"
+    "note": "بدون متابولیسم CYP؛ دفع کلیوی از مسیر OCT2/MATE — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "MATE1",
+      "MATE2-K",
+      "OCT2"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (MATE1; MATE2-K; OCT2 substrate); FDA label Glucophage"
+    }
    },
    "Simvastatin": {
     "cyp": [
@@ -2580,7 +2627,16 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "سوبسترای CYP3A4 — برچسب FDA"
+    "note": "سوبسترای CYP3A4 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "OATP1B1",
+      "OATP1B3"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (OATP1B1; OATP1B3 substrate; simvastatin acid)"
+    }
    },
    "Amiodarone": {
     "cyp": [
@@ -2616,7 +2672,17 @@
      "QT",
      "BRADY"
     ],
-    "note": "سوبسترا و مهارکننده CYP3A4 و CYP2C8 — برچسب FDA"
+    "note": "سوبسترا و مهارکننده CYP3A4 و CYP2C8 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [
+      "P-gp"
+     ],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (P-gp inhibitor); DrugBank (P-gp substrate)"
+    }
    },
    "Fluoxetine": {
     "cyp": [
@@ -2644,7 +2710,15 @@
      "SEROTONIN",
      "QT"
     ],
-    "note": "سوبسترا و مهارکننده قوی CYP2D6 — برچسب FDA"
+    "note": "سوبسترا و مهارکننده قوی CYP2D6 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Omeprazole": {
     "cyp": [
@@ -2661,7 +2735,13 @@
      "CYP1A2"
     ],
     "pd": [],
-    "note": "سوبسترای CYP2C19 و CYP3A4 — برچسب FDA"
+    "note": "سوبسترای CYP2C19 و CYP3A4 — برچسب FDA",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row; BCRP/P-gp substrate reported only in vitro, not confirmed from label — left empty"
+    }
    },
    "Aspirin": {
     "cyp": [],
@@ -2670,7 +2750,16 @@
     "pd": [
      "BLEED"
     ],
-    "note": "هیدرولیز با استرازها؛ مهار COX-1 — برچسب FDA"
+    "note": "هیدرولیز با استرازها؛ مهار COX-1 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "OAT1",
+      "OAT3"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (salicylate: OAT1/OAT3 substrate)"
+    }
    },
    "Atorvastatin": {
     "cyp": [
@@ -2679,7 +2768,17 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "سوبسترای CYP3A4 — برچسب FDA"
+    "note": "سوبسترای CYP3A4 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "BCRP",
+      "OATP1B1",
+      "OATP1B3"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (OATP1B1; OATP1B3 substrate); DrugBank/BioIVT (BCRP substrate)"
+    }
    },
    "Amlodipine": {
     "cyp": [
@@ -2689,7 +2788,15 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "سوبسترای CYP3A4/3A5 — برچسب FDA"
+    "note": "سوبسترای CYP3A4/3A5 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Clopidogrel": {
     "cyp": [
@@ -2707,7 +2814,15 @@
     "pd": [
      "BLEED"
     ],
-    "note": "پیش‌دارو؛ فعال‌سازی وابسته به CYP2C19 — برچسب FDA"
+    "note": "پیش‌دارو؛ فعال‌سازی وابسته به CYP2C19 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Carbamazepine": {
     "cyp": [
@@ -2724,7 +2839,17 @@
      "P-gp"
     ],
     "pd": [],
-    "note": "سوبسترا و القاکننده CYP3A4 (خودالقایی) — برچسب FDA"
+    "note": "سوبسترا و القاکننده CYP3A4 (خودالقایی) — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [
+      "P-gp"
+     ],
+     "src": "DrugBank (P-gp substrate); FDA label + FDA CYP table (induces P-gp — already in drug_roles.json)"
+    }
    },
    "Phenytoin": {
     "cyp": [
@@ -2738,14 +2863,35 @@
      "CYP2C19"
     ],
     "pd": [],
-    "note": "سوبسترای CYP2C9 و CYP2C19 — برچسب FDA"
+    "note": "سوبسترای CYP2C9 و CYP2C19 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [
+      "P-gp"
+     ],
+     "src": "DrugBank (P-gp substrate); FDA label (induces P-gp — already in drug_roles.json)"
+    }
    },
    "Methotrexate": {
     "cyp": [],
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "بدون CYP عمده؛ آلدئید اکسیداز و پلی‌گلوتاماسیون — برچسب FDA"
+    "note": "بدون CYP عمده؛ آلدئید اکسیداز و پلی‌گلوتاماسیون — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "BCRP",
+      "OAT1",
+      "OAT3",
+      "OATP1B1"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (OAT3 substrate); DrugBank (OAT1, BCRP, OATP1B1 substrate); BioIVT (BCRP representative substrate: methotrexate)"
+    }
    },
    "Ketoconazole": {
     "cyp": [
@@ -2761,7 +2907,15 @@
     "pd": [
      "QT"
     ],
-    "note": "مهارکننده قوی CYP3A4 — برچسب FDA"
+    "note": "مهارکننده قوی CYP3A4 — برچسب FDA",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [
+      "P-gp"
+     ],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (P-gp inhibitor)"
+    }
    },
    "Clarithromycin": {
     "cyp": [
@@ -2781,7 +2935,17 @@
     "pd": [
      "QT"
     ],
-    "note": "مهارکننده قوی CYP3A4 — برچسب FDA"
+    "note": "مهارکننده قوی CYP3A4 — برچسب FDA",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [
+      "OATP1B1",
+      "OATP1B3",
+      "P-gp"
+     ],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (P-gp; OATP1B1; OATP1B3 inhibitor)"
+    }
    },
    "Verapamil": {
     "cyp": [
@@ -2802,7 +2966,17 @@
     "pd": [
      "BRADY"
     ],
-    "note": "سوبسترا و مهارکننده CYP3A4 و P-gp — برچسب FDA"
+    "note": "سوبسترا و مهارکننده CYP3A4 و P-gp — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [
+      "P-gp"
+     ],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (P-gp inhibitor); FDA label (P-gp substrate — already in drug_roles.json cyp)"
+    }
    },
    "Rifampin": {
     "cyp": [
@@ -2821,7 +2995,20 @@
      "P-gp"
     ],
     "pd": [],
-    "note": "القاکننده قوی CYP3A4/2C9/2C19 — برچسب FDA"
+    "note": "القاکننده قوی CYP3A4/2C9/2C19 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "OATP1B1"
+     ],
+     "inhibitor": [
+      "OATP1B1",
+      "OATP1B3"
+     ],
+     "inducer": [
+      "P-gp"
+     ],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (OATP1B1; OATP1B3 inhibitor, single-dose); DrugBank (OATP1B1 substrate); FDA label (induces P-gp — already in drug_roles.json)"
+    }
    },
    "Tacrolimus": {
     "cyp": [
@@ -2833,7 +3020,15 @@
     "pd": [
      "QT"
     ],
-    "note": "سوبسترای CYP3A4/3A5 — برچسب FDA"
+    "note": "سوبسترای CYP3A4/3A5 — برچسب FDA",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA label Prograf + DrugBank (P-gp substrate)"
+    }
    },
    "Theophylline": {
     "cyp": [
@@ -2842,7 +3037,13 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "سوبسترای CYP1A2 — برچسب FDA"
+    "note": "سوبسترای CYP1A2 — برچسب FDA",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row; no verified transporter role"
+    }
    },
    "Rosuvastatin": {
     "cyp": [
@@ -2852,7 +3053,17 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label Crestor (substrate of CYP2C9 and transporters OATP1B1/BCRP; not CYP3A4-dependent)"
+    "note": "FDA label Crestor (substrate of CYP2C9 and transporters OATP1B1/BCRP; not CYP3A4-dependent)",
+    "transporters": {
+     "substrate": [
+      "BCRP",
+      "OATP1B1",
+      "OATP1B3"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (BCRP; OATP1B1; OATP1B3 substrate); FDA label Crestor"
+    }
    },
    "Pantoprazole": {
     "cyp": [
@@ -2862,7 +3073,13 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label Protonix (main pathway demethylation by CYP2C19; oxidation by CYP3A4; minor 2D6/2C9)"
+    "note": "FDA label Protonix (main pathway demethylation by CYP2C19; oxidation by CYP3A4; minor 2D6/2C9)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row; BCRP substrate reported in vitro only — left empty"
+    }
    },
    "Lansoprazole": {
     "cyp": [
@@ -2874,7 +3091,13 @@
      "CYP1A2"
     ],
     "pd": [],
-    "note": "FDA label Prevacid (CYP2C19 and CYP3A4 substrate; FDA in-vitro inducer table lists lansoprazole as CYP1A2 inducer)"
+    "note": "FDA label Prevacid (CYP2C19 and CYP3A4 substrate; FDA in-vitro inducer table lists lansoprazole as CYP1A2 inducer)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row; BCRP substrate reported in vitro only — left empty"
+    }
    },
    "Glibenclamide": {
     "cyp": [
@@ -2884,7 +3107,17 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "KEGG D00336 + Clin Pharmacol Ther 2002 (CYP2C9 substrate, confirmed by CYP2C9*3 study; CYP3A4 substrate)"
+    "note": "KEGG D00336 + Clin Pharmacol Ther 2002 (CYP2C9 substrate, confirmed by CYP2C9*3 study; CYP3A4 substrate)",
+    "transporters": {
+     "substrate": [
+      "BCRP",
+      "OATP1B1",
+      "OATP1B3"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (glyburide: OATP1B1; OATP1B3 substrate); DrugBank (BCRP substrate)"
+    }
    },
    "Pioglitazone": {
     "cyp": [
@@ -2896,7 +3129,15 @@
      "CYP3A4"
     ],
     "pd": [],
-    "note": "FDA label Actos (CYP2C8 substrate, minor CYP3A4; CYP3A4 induction noted in warfarin label Table 2)"
+    "note": "FDA label Actos (CYP2C8 substrate, minor CYP3A4; CYP3A4 induction noted in warfarin label Table 2)",
+    "transporters": {
+     "substrate": [
+      "OATP1B1"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (OATP1B1 substrate)"
+    }
    },
    "Ciprofloxacin": {
     "cyp": [],
@@ -2910,7 +3151,17 @@
     "pd": [
      "QT"
     ],
-    "note": "FDA label Cipro (CYP1A2 inhibitor; mainly renal excretion, no CYP substrate role; QT prolongation warning)"
+    "note": "FDA label Cipro (CYP1A2 inhibitor; mainly renal excretion, no CYP substrate role; QT prolongation warning)",
+    "transporters": {
+     "substrate": [
+      "OAT1",
+      "OAT3",
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (OAT1; OAT3 substrate); DrugBank (P-gp substrate)"
+    }
    },
    "Metronidazole": {
     "cyp": [
@@ -2926,7 +3177,13 @@
     ],
     "induces": [],
     "pd": [],
-    "note": "FDA label (side-chain oxidation + glucuronide conjugation; DrugMAP/DrugBank list CYP3A4, CYP2A6, CYP3A5, CYP2C9 as metabolizing enzymes — CYP2A6 outside the allowed vocabulary; FDA warfarin label lists metronidazole as CYP2C9 inhibitor)"
+    "note": "FDA label (side-chain oxidation + glucuronide conjugation; DrugMAP/DrugBank list CYP3A4, CYP2A6, CYP3A5, CYP2C9 as metabolizing enzymes — CYP2A6 outside the allowed vocabulary; FDA warfarin label lists metronidazole as CYP2C9 inhibitor)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row; no verified transporter role"
+    }
    },
    "Ibuprofen": {
     "cyp": [
@@ -2939,7 +3196,18 @@
      "BLEED",
      "LITHIUM_CLEAR"
     ],
-    "note": "FDA label + CPIC CYP2C9 guideline (CYP2C9 substrate, minor CYP2C8; NSAID bleeding warning; reduces lithium clearance)"
+    "note": "FDA label + CPIC CYP2C9 guideline (CYP2C9 substrate, minor CYP2C8; NSAID bleeding warning; reduces lithium clearance)",
+    "transporters": {
+     "substrate": [
+      "OAT1",
+      "OAT3"
+     ],
+     "inhibitor": [
+      "OAT3"
+     ],
+     "inducer": [],
+     "src": "DrugBank (OAT1/OAT3 substrate); BioIVT (OAT3 inhibitor: ibuprofen)"
+    }
    },
    "Celecoxib": {
     "cyp": [
@@ -2956,7 +3224,13 @@
      "BLEED",
      "LITHIUM_CLEAR"
     ],
-    "note": "FDA label Celebrex (metabolism predominantly CYP2C9; in-vitro CYP2D6 inhibitor; NSAID bleeding warning; reduces lithium clearance)"
+    "note": "FDA label Celebrex (metabolism predominantly CYP2C9; in-vitro CYP2D6 inhibitor; NSAID bleeding warning; reduces lithium clearance)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row; BCRP substrate not confirmed — left empty"
+    }
    },
    "Losartan": {
     "cyp": [
@@ -2966,7 +3240,13 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label (in-vitro CYP2C9 and CYP3A4 involved in biotransformation to active metabolite)"
+    "note": "FDA label (in-vitro CYP2C9 and CYP3A4 involved in biotransformation to active metabolite)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row for losartan"
+    }
    },
    "Hydrochlorothiazide": {
     "cyp": [],
@@ -2976,7 +3256,16 @@
      "K_LOSS",
      "LITHIUM_CLEAR"
     ],
-    "note": "FDA label (not metabolized, eliminated unchanged by kidney; hypokalemia; reduces lithium clearance)"
+    "note": "FDA label (not metabolized, eliminated unchanged by kidney; hypokalemia; reduces lithium clearance)",
+    "transporters": {
+     "substrate": [
+      "OAT1",
+      "OAT3"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (OAT1/OAT3 substrate)"
+    }
    },
    "Metoprolol": {
     "cyp": [
@@ -2988,7 +3277,13 @@
     "pd": [
      "BRADY"
     ],
-    "note": "FDA label + DrugBank (CYP2D6 substrate, minor CYP3A4; bradycardia/AV block)"
+    "note": "FDA label + DrugBank (CYP2D6 substrate, minor CYP3A4; bradycardia/AV block)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row"
+    }
    },
    "Atenolol": {
     "cyp": [],
@@ -2997,7 +3292,13 @@
     "pd": [
      "BRADY"
     ],
-    "note": "FDA label (mainly renal excretion, <10% hepatic; bradycardia/AV block)"
+    "note": "FDA label (mainly renal excretion, <10% hepatic; bradycardia/AV block)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row"
+    }
    },
    "Nifedipine": {
     "cyp": [
@@ -3006,7 +3307,15 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label (CYP3A4 substrate)"
+    "note": "FDA label (CYP3A4 substrate)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Citalopram": {
     "cyp": [
@@ -3026,7 +3335,15 @@
      "SEROTONIN",
      "QT"
     ],
-    "note": "FDA label Celexa + CPIC (CYP2C19/3A4/2D6 substrate, weak CYP2D6 inhibitor; QT prolongation, SSRI bleeding and serotonin-syndrome warnings)"
+    "note": "FDA label Celexa + CPIC (CYP2C19/3A4/2D6 substrate, weak CYP2D6 inhibitor; QT prolongation, SSRI bleeding and serotonin-syndrome warnings)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Amitriptyline": {
     "cyp": [
@@ -3046,7 +3363,15 @@
      "SEROTONIN",
      "QT"
     ],
-    "note": "FDA label + CPIC (CYP2C19/CYP2D6 substrate, minor 1A2/3A4; weak CYP2D6 inhibitor; QT prolongation, serotonin-syndrome warning)"
+    "note": "FDA label + CPIC (CYP2C19/CYP2D6 substrate, minor 1A2/3A4; weak CYP2D6 inhibitor; QT prolongation, serotonin-syndrome warning)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Sertraline": {
     "cyp": [
@@ -3071,7 +3396,15 @@
      "BLEED",
      "SEROTONIN"
     ],
-    "note": "FDA label Zoloft + CT CYP chart (substrate of 2D6/2B6/2C9/2C19/3A4; weak CYP2D6 and CYP2C19 inhibitor; SSRI bleeding and serotonin-syndrome warnings)"
+    "note": "FDA label Zoloft + CT CYP chart (substrate of 2D6/2B6/2C9/2C19/3A4; weak CYP2D6 and CYP2C19 inhibitor; SSRI bleeding and serotonin-syndrome warnings)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Valproic acid": {
     "cyp": [
@@ -3093,7 +3426,17 @@
     "pd": [
      "UGT_INHIB"
     ],
-    "note": "FDA label Depakote (glucuronidation ~50% + CYP2C9/2C19 oxidation; inhibits glucuronidation — doubles lamotrigine levels — and weakly inhibits CYP2C9)"
+    "note": "FDA label Depakote (glucuronidation ~50% + CYP2C9/2C19 oxidation; inhibits glucuronidation — doubles lamotrigine levels — and weakly inhibits CYP2C9)",
+    "transporters": {
+     "substrate": [
+      "UGT2B7"
+     ],
+     "inhibitor": [
+      "UGT2B7"
+     ],
+     "inducer": [],
+     "src": "FDA label Depakote (glucuronidation ~50%); Rowland et al. (UGT2B7 contributes to valproate glucuronidation; valproate inhibits UGT2B7 — basis of the lamotrigine interaction)"
+    }
    },
    "Lamotrigine": {
     "cyp": [
@@ -3107,14 +3450,31 @@
     ],
     "induces": [],
     "pd": [],
-    "note": "FDA label Lamictal + PMC 2010 AED table (main route glucuronidation via UGT1A4; no CYP metabolism; inhibits OCT2 — dofetilide interaction)"
+    "note": "FDA label Lamictal + PMC 2010 AED table (main route glucuronidation via UGT1A4; no CYP metabolism; inhibits OCT2 — dofetilide interaction)",
+    "transporters": {
+     "substrate": [
+      "UGT1A4",
+      "UGT2B7"
+     ],
+     "inhibitor": [
+      "OCT2"
+     ],
+     "inducer": [],
+     "src": "Rowland et al., PMID 16565174 + PMC4033946 (UGT1A4 main, UGT2B7 contributes); FDA label Lamictal (OCT2 inhibition — already in drug_roles.json)"
+    }
    },
    "Gabapentin": {
     "cyp": [],
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label Neurontin + PMC 2010 AED table (renal excretion unchanged; no CYP/UGT metabolism, no induction/inhibition)"
+    "note": "FDA label Neurontin + PMC 2010 AED table (renal excretion unchanged; no CYP/UGT metabolism, no induction/inhibition)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "No verified role in the task vocabulary"
+    }
    },
    "Furosemide": {
     "cyp": [],
@@ -3124,7 +3484,19 @@
      "K_LOSS",
      "LITHIUM_CLEAR"
     ],
-    "note": "FDA label Lasix (predominantly excreted unchanged in urine; furosemide glucuronide is the major biotransformation product, but renal clearance dominates so no UGT substrate flag per task rule; hypokalemia; reduces lithium clearance)"
+    "note": "FDA label Lasix (predominantly excreted unchanged in urine; furosemide glucuronide is the major biotransformation product, but renal clearance dominates so no UGT substrate flag per task rule; hypokalemia; reduces lithium clearance)",
+    "transporters": {
+     "substrate": [
+      "OAT1",
+      "OAT3",
+      "UGT1A9"
+     ],
+     "inhibitor": [
+      "OAT3"
+     ],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems) (OAT1; OAT3 substrate); BioIVT (OAT3 inhibitor: furosemide); FDA label Lasix (furosemide glucuronide is the major biotransformation product; UGT1A9 per UGT phenotyping)"
+    }
    },
    "Alprazolam": {
     "cyp": [
@@ -3133,7 +3505,15 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label Xanax + Mayo PGx tables (CYP3A4 substrate; CYP3A5 minor — listed as CYP3A4 only per FDA label)"
+    "note": "FDA label Xanax + Mayo PGx tables (CYP3A4 substrate; CYP3A5 minor — listed as CYP3A4 only per FDA label)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Diazepam": {
     "cyp": [
@@ -3143,7 +3523,15 @@
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label Valium + Mayo PGx tables (CYP2C19 and CYP3A4 substrate)"
+    "note": "FDA label Valium + Mayo PGx tables (CYP2C19 and CYP3A4 substrate)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Haloperidol": {
     "cyp": [
@@ -3161,7 +3549,15 @@
     "pd": [
      "QT"
     ],
-    "note": "FDA label Haldol + CPIC antipsychotic PGx (CYP2D6/3A4 major, CYP1A2 minor; weak CYP2D6 inhibitor; QT prolongation)"
+    "note": "FDA label Haldol + CPIC antipsychotic PGx (CYP2D6/3A4 major, CYP1A2 minor; weak CYP2D6 inhibitor; QT prolongation)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Risperidone": {
     "cyp": [
@@ -3178,7 +3574,15 @@
     "pd": [
      "QT"
     ],
-    "note": "FDA label Risperdal + CPIC (CYP2D6 major, CYP3A4 minor; weak CYP2D6 inhibitor; QT prolongation warning)"
+    "note": "FDA label Risperdal + CPIC (CYP2D6 major, CYP3A4 minor; weak CYP2D6 inhibitor; QT prolongation warning)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank + FDA label Risperdal (P-gp substrate)"
+    }
    },
    "Quetiapine": {
     "cyp": [
@@ -3190,7 +3594,15 @@
     "pd": [
      "QT"
     ],
-    "note": "FDA label Seroquel + CPIC (CYP3A4 substrate, CYP2D6 minor; QT prolongation warning)"
+    "note": "FDA label Seroquel + CPIC (CYP3A4 substrate, CYP2D6 minor; QT prolongation warning)",
+    "transporters": {
+     "substrate": [
+      "P-gp"
+     ],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "DrugBank (P-gp substrate)"
+    }
    },
    "Salbutamol": {
     "cyp": [],
@@ -3199,14 +3611,26 @@
     "pd": [
      "K_LOSS"
     ],
-    "note": "FDA label ProAir/Ventolin (primary enzyme SULT1A3 sulfotransferase, no CYP metabolism; hypokalemia warning)"
+    "note": "FDA label ProAir/Ventolin (primary enzyme SULT1A3 sulfotransferase, no CYP metabolism; hypokalemia warning)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row"
+    }
    },
    "Levothyroxine": {
     "cyp": [],
     "inhibits": [],
     "induces": [],
     "pd": [],
-    "note": "FDA label Synthroid + Drug Metab Dispos 2007 (clearance mainly by deiodination, with glucuronidation/sulfation as secondary routes; no CYP substrate role)"
+    "note": "FDA label Synthroid + Drug Metab Dispos 2007 (clearance mainly by deiodination, with glucuronidation/sulfation as secondary routes; no CYP substrate role)",
+    "transporters": {
+     "substrate": [],
+     "inhibitor": [],
+     "inducer": [],
+     "src": "FDA transporter table (healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems): no transporter row"
+    }
    }
   },
   "herb_effects": {
@@ -3356,9 +3780,21 @@
       "text": "علف چای در انسان CYP1A2 را به‌صورت ضعیف القا می‌کند.",
       "src": "PMC1885112 (PMID 16722828)",
       "evidence": "human"
+     },
+     {
+      "kind": "pd",
+      "target": "سروتونین",
+      "dir": "induce",
+      "drug_target": "Fluoxetine, Citalopram, Sertraline, Amitriptyline",
+      "text": "علف چای با داروهای سروتونرژیک سندرم سروتونین ایجاد می‌کند؛ چند مورد ثبت شده است.",
+      "src": "Lantz et al. 1999, J Geriatr Psychiatry Neurol (۵ مورد سندرم سروتونین با ضدافسردگی‌ها)؛ Izzo 2001؛ برچسب‌های FDA سرترالین/اسیتالوپرام؛ هشدار NCCIH",
+      "evidence": "case-report"
      }
     ],
-    "status": "verified"
+    "status": "verified",
+    "pd_tags": [
+     "SEROTONIN"
+    ]
    },
    "garlic": {
     "fa": "سیر",
@@ -3449,9 +3885,21 @@
       "dir": "substrate",
       "text": "سوبسترای CYP1A2؛ تغییر ناگهانی مصرف، کلیرانس کلیوی لیتیوم را تغییر می‌دهد.",
       "src": "PubMed 3338980"
+     },
+     {
+      "kind": "pd",
+      "target": "فشار خون",
+      "dir": "induce",
+      "drug_target": "Amlodipine, Losartan, Metoprolol, Atenolol, Nifedipine, Hydrochlorothiazide",
+      "text": "کافئین فشار سیستولیک و دیاستولیک را برای چند ساعت بالا می‌برد؛ اثر ضدفشارخون را خنثی می‌کند.",
+      "src": "Mesas et al. 2011, Am J Clin Nutr, PMID 21880846 (متاآنالیز ۵ کارآزمایی: کافئین ۲۰۰–۳۰۰ میلی‌گرم SBP را +۸٫۱ و DBP را +۵٫۷ میلی‌متر جیوه بالا برد، ≥۳ ساعت؛ با مصرف عادتی تحمل ایجاد می‌شود)",
+      "evidence": "human"
      }
     ],
-    "status": "verified"
+    "status": "verified",
+    "pd_tags": [
+     "DIURETIC"
+    ]
    },
    "ginger": {
     "fa": "زنجبیل",
@@ -3534,7 +3982,49 @@
       "drug_target": "",
       "text": "زعفران ← کروسین و سافرانال ← مهار CYP3A4 و CYP1A2 ← افزایش سطح داروهای سوبسترای CYP3A4 (سیمواستاتین، آتورواستاتین، سیکلوسپورین، تاکرولیموس، آمودیپین) و CYP1A2 (تئوفیلین، وارفارین).",
       "src": "PMID 40167627 — inhibitory effect on CYP2E1 expression"
+     },
+     {
+      "kind": "pd",
+      "target": "قند خون",
+      "dir": "inhibit",
+      "drug_target": "Metformin, Glibenclamide",
+      "text": "کروسین زعفران قند ناشتا و HbA1c را در بیماران دیابتی پایین آورد؛ اثر کاهنده قند دارد.",
+      "src": "Amatto et al. 2024, J Ethnopharmacol 319:117255, PMID 37778521 (متاآنالیز ۱۵ RCT؛ کروسین قند ناشتا، HbA1c و فشار سیستولیک را پایین آورد)",
+      "evidence": "human"
+     },
+     {
+      "kind": "pd",
+      "target": "فشار خون",
+      "dir": "inhibit",
+      "drug_target": "Amlodipine, Losartan",
+      "text": "کروسین زعفران فشار سیستولیک را به‌طور معنادار پایین آورد.",
+      "src": "Amatto et al. 2024, J Ethnopharmacol 319:117255, PMID 37778521 (کروسین فشار سیستولیک را حدود ۸ میلی‌متر جیوه پایین آورد)",
+      "evidence": "human"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin",
+      "text": "زعفران در آزمایشگاه تجمع پلاکتی را مهار می‌کند؛ گزارش موردی خونریزی با ریواروکسابان ثبت شده است.",
+      "src": "مهار تجمع پلاکتی زعفران در آزمایشگاه (وابسته به دوز) + گزارش موردی خونریزی ۲۰۲۲ با ریواروکسابان + زعفران",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "pd",
+      "target": "آرام‌بخشی",
+      "dir": "induce",
+      "drug_target": "Alprazolam, Diazepam",
+      "text": "زعفران در کارآزمایی انسانی کیفیت خواب را بهبود داد و اثر آرام‌بخشی دارد.",
+      "src": "Lopresti et al. 2021, Nutrients 13:1473, PMID 33925432 (RCT ۶۶ نفر، ۱۵٫۵ میلی‌گرم/روز، ۶ هفته؛ بهبود PSQI + اکتی‌گرافی)",
+      "evidence": "human"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET",
+     "HYPOTENSIVE",
+     "HYPO_GLYC",
+     "SEDATIVE"
     ]
    },
    "turmeric": {
@@ -3581,7 +4071,47 @@
       "drug_target": "",
       "text": "زردچوبه ← کورکومین ← مهار CYP2C9 و CYP3A4 (عمدتاً در روده) ← افزایش سطح وارفارین و فنی‌توئین (CYP2C9) و استاتین‌ها و سیکلوسپورین (CYP3A4)؛ اثر سیستمیک به‌علت فراهمی زیستی پایین کورکومین محدود است.",
       "src": "PMID 17433521 — IC50 50.3 µM"
+     },
+     {
+      "kind": "pd",
+      "target": "قند خون",
+      "dir": "inhibit",
+      "drug_target": "Metformin, Glibenclamide",
+      "text": "کورکومین قند ناشتا و HbA1c را در بیماران دیابت نوع ۲ پایین آورد.",
+      "src": "متاآنالیز ۲۰۱۸، ۱۲ RCT، PMID 29531415 (FBG −۱۵٫۲ میلی‌گرم/دسی‌لیتر، HbA1c −۰٫۵٪)",
+      "evidence": "human"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin, Clopidogrel",
+      "text": "کورکومین تجمع پلاکتی را مهار می‌کند؛ با داروهای ضدانعقاد و ضدپلاکت تداخل دارد.",
+      "src": "NCCIH Turmeric؛ کورکومین تجمع پلاکتی را مهار می‌کند (آزمایشگاه + مطالعات کوچک انسانی)",
+      "evidence": "human"
+     },
+     {
+      "kind": "cyp",
+      "target": "UGT",
+      "dir": "inhibit",
+      "drug_target": "Lamotrigine, Valproic acid",
+      "text": "کورکومینوئیدها آنزیم‌های UGT را در آزمایشگاه مهار می‌کنند؛ گلوکورونیداسیون لاموتریژین و والپروئیک اسید را کاهش می‌دهند.",
+      "src": "PMC2574793 (Drug Metab Dispos 2008;36:1594-1605 — کورکومینوئیدها UGT را مهار می‌کنند)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "enzyme",
+      "target": "BCRP",
+      "dir": "inhibit",
+      "drug_target": "Rosuvastatin, Atorvastatin",
+      "text": "کورکومین مهارکننده BCRP است؛ با داروهای سوبسترای BCRP مانند رزوواستاتین تداخل دارد.",
+      "src": "جدول ترانسپورتر FDA (کورکومین: مهارکننده BCRP)",
+      "evidence": "human"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET",
+     "HYPO_GLYC"
     ]
    },
    "blackseed": {
@@ -3784,7 +4314,19 @@
       "drug_target": "",
       "text": "زیره ← کومینالدئید (عصاره دانه) ← مهار CYP3A4 و CYP2D6 در شرایط آزمایشگاهی ← افزایش احتمالی سطح استاتین‌ها، سیکلوسپورین و تاکرولیموس؛ شواهد در سطح عصاره است نه ترکیب خالص.",
       "src": "PMID 24934554"
+     },
+     {
+      "kind": "pd",
+      "target": "قند خون",
+      "dir": "inhibit",
+      "drug_target": "Metformin, Glibenclamide",
+      "text": "زیره در متاآنالیز انسانی قند ناشتا و HbA1c را پایین آورد؛ یک متاآنالیز دیگر اثر معنادار نیافت (شواهد متناقض).",
+      "src": "Tavakoli-Rouzbehani et al. 2021, J Ethnopharmacol 281:114510, PMID 34371114 (متاآنالیز ۸ مطالعه: کاهش FBS و HbA1c؛ متاآنالیز دوم تغییر معنادار FBG نیافت — شواهد متناقض)",
+      "evidence": "human"
      }
+    ],
+    "pd_tags": [
+     "HYPO_GLYC"
     ]
    },
    "rosemary": {
@@ -3823,7 +4365,37 @@
       "drug_target": "",
       "text": "رزماری ← کارنوسول و کارنوزیک اسید ← مهار CYP3A4 و CYP2D6 در شرایط آزمایشگاهی ← افزایش احتمالی سطح استاتین‌ها، سیکلوسپورین و تاکرولیموس؛ اهمیت بالینی در انسان هنوز ثابت نشده است.",
       "src": "PMID 24934554"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin",
+      "text": "کarnosیک اسید و رزمارینیک اسید رزماری در آزمایشگاه تجمع پلاکتی را مهار می‌کنند.",
+      "src": "Lee et al., Planta Med 2007;73:121-127 (کarnosیک اسید، IC50 ۲۹–۴۸ میکرومولار)؛ Chen et al., J Agric Food Chem 2022;70:7420-7440 (رزمارینیک اسید)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP1A2",
+      "dir": "induce",
+      "drug_target": "Theophylline, Warfarin",
+      "text": "رزماری در پژوهش حیوانی آنزیم CYP1A2 را القا می‌کند و کلیرانس سوبستراهای آن را بالا می‌برد.",
+      "src": "Natural Medicines؛ Debersac et al., Food Chem Toxicol 2001;39:907-918 (رزماری فعالیت CYP1A2 را در موش القا کرد)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "enzyme",
+      "target": "P-gp",
+      "dir": "inhibit",
+      "drug_target": "Digoxin, Cyclosporine",
+      "text": "عصاره رزماری در آزمایشگاه P-gp را مهار می‌کند؛ جذب سوبستراهای P-gp مانند دیگوکسین را بالا می‌برد.",
+      "src": "PMC4302358 (عصاره رزماری برون‌ریزی P-gp را مهار می‌کند؛ رزمارینیک اسید بیان P-gp را کاهش می‌دهد)",
+      "evidence": "in-vitro"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET"
     ]
    },
    "peppermint": {
@@ -3838,6 +4410,42 @@
       "drug_target": "",
       "text": "نعناع ← منتول و منتوفوران ← متابولیسم جزئی از مسیر CYPها (سوبسترا، نه مهارکننده اثبات‌شده) ← تداخل دارویی مشخص و قابل‌استناد برای داروهای مدل یافت نشد؛ نیازمند مطالعه بیشتر.",
       "src": "PMID 10220485 — pulegone and menthofuran metabolism by human liver CYPs; no verified inhibition of a drug-metabolizing CYP by menthol itself"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP3A4",
+      "dir": "inhibit",
+      "drug_target": "Simvastatin, Cyclosporine, Tacrolimus",
+      "text": "روغن نعناع در داوطلبان سالم CYP3A4 را مهار و سطح فلودیپین را بالا برد.",
+      "src": "Dresser et al., Clin Pharmacol Ther 2002;72:247-255 (روغن نعناع ۶۰۰ میلی‌گرم CYP3A4 را مهار و AUC فلودیپین را در داوطلبان سالم بالا برد)",
+      "evidence": "human"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP1A2",
+      "dir": "inhibit",
+      "drug_target": "Theophylline",
+      "text": "روغن نعناع در آزمایشگاه CYP1A2 را مهار می‌کند.",
+      "src": "Unger & Frank, Rapid Commun Mass Spectrom 2004;18:2273-2281 (روغن نعناع CYP1A2 را در میکروزوم کبدی انسان مهار کرد)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP2C9",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Phenytoin",
+      "text": "روغن نعناع در آزمایشگاه CYP2C9 را مهار می‌کند.",
+      "src": "Unger & Frank, Rapid Commun Mass Spectrom 2004;18:2273-2281 (روغن نعناع CYP2C9 را در میکروزوم کبدی انسان مهار کرد)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP2C19",
+      "dir": "inhibit",
+      "drug_target": "Omeprazole, Clopidogrel",
+      "text": "روغن نعناع در آزمایشگاه CYP2C19 را مهار می‌کند.",
+      "src": "Unger & Frank, Rapid Commun Mass Spectrom 2004;18:2273-2281 (روغن نعناع CYP2C19 را در میکروزوم کبدی انسان مهار کرد)",
+      "evidence": "in-vitro"
      }
     ]
    },
@@ -4075,6 +4683,24 @@
       "drug_target": "Digoxin",
       "text": "عصاره جینکو در شرایط آزمایشگاهی و درون‌تنی فعالیت P-gp را کاهش می‌دهد.",
       "src": "Cho & Yoon 2015, Evid Based Complement Alternat Med, article 736431",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "enzyme",
+      "target": "OATP1B1",
+      "dir": "inhibit",
+      "drug_target": "Rosuvastatin, Atorvastatin, Simvastatin, Glibenclamide",
+      "text": "فلاونوئیدهای جینکو در آزمایشگاه OATP1B1 را مهار می‌کنند؛ برداشت دارو به کبد کم می‌شود و سطح پلاسمایی دارو بالا می‌رود.",
+      "src": "PMID 22394605 (فلاونوئیدهای جینکو برداشت آتورواستاتین با واسطه OATP1B1 را مهار می‌کنند؛ آپی‌ژنین Ki ۰٫۶ میکرومولار)؛ برچسب FDA کرستور: مهار OATP1B1 ‏AUC رزوواستاتین را ۷ برابر بالا برد",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "enzyme",
+      "target": "OATP1B3",
+      "dir": "inhibit",
+      "drug_target": "Rosuvastatin, Atorvastatin",
+      "text": "فلاونوئیدهای جینکو در آزمایشگاه OATP1B3 را مهار می‌کنند؛ برداشت دارو به کبد کم می‌شود و سطح پلاسمایی دارو بالا می‌رود.",
+      "src": "PMID 22394605 (فلاونوئیدهای جینکو برداشت با واسطه OATP1B3 را مهار می‌کنند)؛ برچسب FDA کرستور: مهار OATP1B1 ‏AUC رزوواستاتین را ۷ برابر بالا برد",
       "evidence": "in-vitro"
      }
     ]
@@ -4388,7 +5014,39 @@
       "drug_target": "",
       "text": "رازیانه ← آنتول ← مهار CYP2D6 و CYP3A4 در شرایط آزمایشگاهی ← افزایش احتمالی سطح فلوکستین (CYP2D6) و استاتین‌ها و سیکلوسپورین (CYP3A4)؛ مهار روده‌ای CYP3A4 در دوز مصرفی محتمل است.",
       "src": "PMID 23843424 — six herbs tested; fennel weaker on CYP1A2 than CYP2D6/3A4"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin",
+      "text": "رازیانه در آزمایشگاه تجمع پلاکتی را مهار می‌کند.",
+      "src": "PMC12655285 (مرور رازیانه: اثرات ضدپلاکتی/ضدانعقادی در شرایط آزمایشگاهی و درون‌تنی)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "pd",
+      "target": "ادرار",
+      "dir": "induce",
+      "drug_target": "Furosemide, Hydrochlorothiazide",
+      "text": "رازیانه در پژوهش حیوانی اثر ادرارآور دارد.",
+      "src": "PMC12655285 (مرور رازیانه: اثر ادرارآور در پژوهش حیوانی)",
+      "evidence": "animal"
+     },
+     {
+      "kind": "pd",
+      "target": "فشار خون",
+      "dir": "inhibit",
+      "drug_target": "Amlodipine, Losartan",
+      "text": "رازیانه در پژوهش حیوانی فشار خون را پایین می‌آورد.",
+      "src": "PMC12655285 (مرور رازیانه: اثر ضدفشارخون در پژوهش حیوانی)",
+      "evidence": "animal"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET",
+     "DIURETIC",
+     "HYPOTENSIVE"
     ]
    },
    "grapefruit": {
@@ -4411,6 +5069,42 @@
       "drug_target": "Cyclosporine",
       "text": "گریپ‌فروت ← فورانوکومارین‌ها (برگاموتین و دی‌هیدروکسی‌برگاموتین) ← مهار برگشت‌ناپذیر CYP3A4 روده‌ای ← افزایش سطح خونی داروهای سوبسترای CYP3A4 (سیمواستاتین، آتورواستاتین، آملودیپین، سیکلوسپورین، تاکرولیموس، کاربامازپین).",
       "src": "PMC7397038 (PMID 32664320) — grapefruit components inhibit CYP3A4 and P-glycoprotein transport"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP1A2",
+      "dir": "inhibit",
+      "drug_target": "Theophylline, Warfarin",
+      "text": "گریپ‌فروت در آزمایشگاه CYP1A2 را مهار می‌کند.",
+      "src": "Bailey, Dresser & Arnold 2013, CMAJ 185(4):309-316 (مرور تداخلات گریپ‌فروت)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP2C9",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Phenytoin",
+      "text": "گریپ‌فروت در آزمایشگاه CYP2C9 را مهار می‌کند.",
+      "src": "Bailey, Dresser & Arnold 2013, CMAJ 185(4):309-316 (مرور تداخلات گریپ‌فروت)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "enzyme",
+      "target": "OATP1B1",
+      "dir": "inhibit",
+      "drug_target": "Rosuvastatin, Atorvastatin, Simvastatin, Glibenclamide",
+      "text": "نارینژنین گریپ‌فروت در آزمایشگاه OATP1B1 را مهار می‌کند؛ برداشت دارو به کبد کم می‌شود و سطح پلاسمایی دارو بالا می‌رود.",
+      "src": "PMID 22394605 (نارینژنین OATP1B1 را مهار می‌کند، IC50 ۸۱٫۶ میکرومولار)؛ برچسب FDA کرستور: مهارکننده OATP1B1 (سیکلوسپورین) ‏AUC رزوواستاتین را ۷ برابر بالا برد",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "enzyme",
+      "target": "OATP1B3",
+      "dir": "inhibit",
+      "drug_target": "Rosuvastatin, Atorvastatin",
+      "text": "نارینژنین گریپ‌فروت در آزمایشگاه OATP1B3 را مهار می‌کند؛ برداشت دارو به کبد کم می‌شود و سطح پلاسمایی دارو بالا می‌رود.",
+      "src": "PMID 22394605 (نارینژنین OATP1B3 را مهار می‌کند، IC50 ۱۰۱٫۱ میکرومولار)؛ برچسب FDA کرستور: مهار OATP1B1 ‏AUC رزوواستاتین را ۷ برابر بالا برد",
+      "evidence": "in-vitro"
      }
     ]
    },
@@ -4531,7 +5225,19 @@
       "text": "کوآنزیم Q10 از نظر ساختاری شبیه ویتامین K2 است و در گزارش‌های موردی اثر وارفارین را کاهش داده است؛ در یک کارآزمایی کوچک تصادفی تغییری در INR دیده نشد.",
       "src": "Spigset, Lancet 1994; Landbo & Almdal, PMID 9621803; Engelsen et al., PMID 12772396",
       "evidence": "case-report"
+     },
+     {
+      "kind": "pd",
+      "target": "فشار خون",
+      "dir": "inhibit",
+      "drug_target": "Amlodipine, Losartan",
+      "text": "کوآنزیم Q10 در متاآنالیز انسانی فشار خون را پایین آورد؛ شواهد کاکرین متناقض است.",
+      "src": "Rosenfeldt et al. 2007, J Hum Hypertens 21:297-306, PMID 17287847 (متاآنالیز ۱۲ کارآزمایی، ۳۶۲ بیمار: SBP −۱۶٫۶، DBP −۸٫۲ در RCTها)؛ متاآنالیز ۲۰۲۲ (۲۶ مطالعه، ۱۸۳۱ نفر): SBP −۴٫۷۷ — مرور کاکرین اثر معنادار بالینی نیافت، شواهد مختلط",
+      "evidence": "human"
      }
+    ],
+    "pd_tags": [
+     "HYPOTENSIVE"
     ]
    },
    "resveratrol": {
@@ -4657,6 +5363,42 @@
       "drug_target": "Warfarin",
       "text": "پنجه شیطان ← هارپاگوزید ← مهار CYP2C9 (بیشترین اثر) و CYP2C19 و CYP3A4 در شرایط آزمایشگاهی ← افزایش سطح وارفارین و تقویت اثر آن؛ یک گزارش موردی پورپورا با وارفارین (شواهد بالینی محدود).",
       "src": "PMC3976951 (PMID 24790635)"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP1A2",
+      "dir": "inhibit",
+      "drug_target": "Theophylline",
+      "text": "پنجه شیطان در آزمایشگاه CYP1A2 را مهار می‌کند.",
+      "src": "Unger & Frank 2004؛ MSKCC Devil's Claw (فراورده‌های پنجه شیطان CYP1A2 را مهار می‌کنند)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP2D6",
+      "dir": "inhibit",
+      "drug_target": "Metoprolol",
+      "text": "پنجه شیطان در آزمایشگاه CYP2D6 را مهار می‌کند.",
+      "src": "Unger & Frank 2004؛ MSKCC Devil's Claw (فراورده‌های پنجه شیطان CYP2D6 را مهار می‌کنند)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "cyp",
+      "target": "CYP2C8",
+      "dir": "inhibit",
+      "drug_target": "Amiodarone, Carbamazepine, Pioglitazone, Ibuprofen",
+      "text": "پنجه شیطان در آزمایشگاه CYP2C8 را مهار می‌کند.",
+      "src": "Unger & Frank 2004؛ MSKCC Devil's Claw (فراورده‌های پنجه شیطان CYP2C8 را مهار می‌کنند)",
+      "evidence": "in-vitro"
+     },
+     {
+      "kind": "enzyme",
+      "target": "P-gp",
+      "dir": "inhibit",
+      "drug_target": "Digoxin, Cyclosporine",
+      "text": "پنجه شیطان در آزمایشگاه P-gp را مهار می‌کند.",
+      "src": "Romiti et al. 2009 (فراورده‌های پنجه شیطان P-gp را در سلول HK-2 مهار کردند)؛ MSKCC",
+      "evidence": "in-vitro"
      }
     ]
    },
@@ -4705,6 +5447,9 @@
       "text": "دونگ کوای ← کومارین‌ها (فرولیک اسید و استول) ← مهار تجمع پلاکتی و اثر فارماکودینامیک ضدانعقادی (بدون تغییر فارماکوکینتیک وارفارین) ← دو برابر شدن PT/INR با وارفارین و افزایش خطر خونریزی (گزارش موردی PMID 10417036).",
       "src": "Singapore Med J 2015;56(1):11-18; PMID 10417036"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET"
     ]
    },
    "eveningprimrose": {
@@ -4719,7 +5464,19 @@
       "drug_target": "Warfarin, Aspirin, Clopidogrel",
       "text": "گل مغربی ← گاما-لینولنیک اسید ← کاهش تجمع پلاکتی و طولانی‌شدن زمان خونریزی (نظری، شواهد بالینی قوی ندارد) ← اثر افزایشی احتمالی با وارفارین و آسپرین/کلوپیدوگرل.",
       "src": "Natural Medicines via HelloPharmacist"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin",
+      "text": "روغن گل مغربی تجمع پلاکتی را مهار می‌کند؛ در پژوهش انسانی کوچک تجمع پلاکتی تا ۵۰٪ کاهش یافت.",
+      "src": "MSKCC Evening Primrose Oil (مهار تجمع پلاکتی در آزمایشگاه؛ GLA ۲۴۰ میلی‌گرم/روز به مدت ۴ ماه: تجمع پلاکتی −۵۰٪ ADP، −۶۰٪ آدرنالین، ترومبوکسان B2 −۵۴٪ در ۱۲ مرد هیپرلیپیدمیک)",
+      "evidence": "human"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET"
     ]
    },
    "redclover": {
@@ -4750,7 +5507,29 @@
       "drug_target": "Warfarin",
       "text": "شواهد متناقض — شبدر قرمز ← ایزوفلاون‌ها (جنیستئین، بیوکانین A، فورمونونتین) ← مهار CYP2C9 و CYP3A4 و CYP1A2 فقط در شرایط آزمایشگاهی ← در انسان (کارآزمایی ۱۵ زن، PMID 33197178) هیچ تغییری در فارماکوکینتیک سوبستراهای این آنزیم‌ها دیده نشد؛ احتیاط نظری با وارفارین و سیمواستاتین.",
       "src": "PMID 26278343 — formononetin/biochanin A inhibit CYP1A2 in vitro; human trial (PMID 33197178) showed NO change in caffeine probe AUC"
+     },
+     {
+      "kind": "pd",
+      "target": "فشار خون",
+      "dir": "inhibit",
+      "drug_target": "Amlodipine, Losartan",
+      "text": "ایزوفلاون‌های شبدر قرمز در پژوهش انسانی فشار خون را پایین آوردند؛ شواهد متاآنالیز ناسازگار است.",
+      "src": "Natural Medicines (ایزوفلاون‌های شبدر قرمز SBP/DBP را در پژوهش انسانی پایین آوردند؛ متاآنالیز ۹ RCT سود فشار خون را ناسازگار یافت — شواهد مختلط)",
+      "evidence": "human"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin",
+      "text": "شبدر قرمز در پژوهش حیوانی تجمع پلاکتی را مهار می‌کند و کومارین دارد.",
+      "src": "Natural Medicines (ژنیستئین تجمع پلاکتی را در پژوهش حیوانی مهار می‌کند؛ شبدر قرمز کومارین دارد)",
+      "evidence": "animal"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET",
+     "HYPOTENSIVE"
     ]
    },
    "ashwagandha": {
@@ -4833,6 +5612,7 @@
      }
     ],
     "pd_tags": [
+     "DIURETIC",
      "HYPOTENSIVE",
      "HYPO_GLYC"
     ]
@@ -4849,7 +5629,19 @@
       "drug_target": "Warfarin, Lithium, Theophylline",
       "text": "گوارانا ← کافئین غلیظ ← رقابت بر سر CYP1A2 و کاهش ۲۳ تا ۲۹ درصدی کلیرانس تئوفیلین ← افزایش سطح تئوفیلین و لیتیوم (با قطع ناگهانی، سطح لیتیوم بالا می‌رود) و تشدید اثر وارفارین از مسیر CYP1A2.",
       "src": "PMC10277666 (PMID 36146946) — caffeine metabolised mainly by CYP1A2; Carrillo & Benitez 2000 (Clin Pharmacokinet 39:127-53) — large caffeine doses decrease theophylline clearance 23-29%"
+     },
+     {
+      "kind": "pd",
+      "target": "فشار خون",
+      "dir": "induce",
+      "drug_target": "Amlodipine, Losartan, Metoprolol, Atenolol, Nifedipine, Hydrochlorothiazide",
+      "text": "گوارانا کافئین دارد و فشار خون را بالا می‌برد؛ اثر ضدفشارخون را خنثی می‌کند.",
+      "src": "دانه گوارانا حاوی کافئین است (NIH ODS)؛ Mesas et al. 2011, PMID 21880846 (کافئین ۲۰۰–۳۰۰ میلی‌گرم SBP را +۸٫۱ میلی‌متر جیوه بالا برد)",
+      "evidence": "human"
      }
+    ],
+    "pd_tags": [
+     "DIURETIC"
     ]
    },
    "lemonbalm": {
@@ -4935,7 +5727,19 @@
       "drug_target": "Warfarin",
       "text": "مریم‌گلی ← روزمارینیک اسید و کارنوزیک اسید ← مهار CYP3A4 و CYP2C9 و CYP2C19 و CYP2D6 فقط در شرایط آزمایشگاهی (PMID 12809364) ← افزایش احتمالی سطح وارفارین و سیمواستاتین؛ شواهد انسانی ندارد.",
       "src": "PMID 12809364 — sage inhibited 2C9-mediated metabolism in vitro"
+     },
+     {
+      "kind": "pd",
+      "target": "قند خون",
+      "dir": "inhibit",
+      "drug_target": "Metformin, Glibenclamide",
+      "text": "مریم‌گلی در کارآزمایی انسانی قند ناشتا و HbA1c را در بیماران دیابت نوع ۲ پایین آورد.",
+      "src": "Abdollahi et al. 2023, J Complement Integr Med, PMID 35106985 (متاآنالیز ۳ کارآزمایی: FBS −۳۱٫۱۵، HbA1c −۰٫۹۴٪)؛ Kianbakht & Dabaghian 2013, Complement Ther Med, PMID 24050577 (۸۰ بیمار دیابت نوع ۲، ۵۰۰ میلی‌گرم سه بار در روز، ۳ ماه)",
+      "evidence": "human"
      }
+    ],
+    "pd_tags": [
+     "HYPO_GLYC"
     ]
    },
    "oregano": {
@@ -4958,7 +5762,19 @@
       "drug_target": "",
       "text": "پونه کوهی ← کارواکرول و تیمول ← مهار CYP3A4 و CYP2D6 در شرایط آزمایشگاهی و فعال‌سازی PXR/AhR (تنظیم‌کننده CYP3A4 و CYP1A2) ← افزایش احتمالی سطح داروهای سوبسترای CYP3A4 (سیمواستاتین، سیکلوسپورین)؛ کارآزمایی انسانی در جریان است (NCT06693960).",
       "src": "J Pharm Pharm Sci 2014;17(2):254-265 (doi:10.18433/J3P599) — oregano inhibited CYP2D6-mediated metabolism in vitro"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin",
+      "text": "روغن پونه در آزمایشگاه تجمع پلاکتی را مهار می‌کند.",
+      "src": "Tognolini et al., Life Sci 2006;78:1419-1432 (روغن پونه تجمع پلاکتی القاشده با آراشیدونیک اسید و ADP را مهار می‌کند)؛ Goun et al., Fitoterapia 2002;73:692-694",
+      "evidence": "in-vitro"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET"
     ]
    },
    "basil": {
@@ -4981,7 +5797,29 @@
       "drug_target": "Rifampin",
       "text": "ریحان ← روزمارینیک اسید و اوژنول ← مهار وابسته‌به‌زمان CYP2B6 و القای CYP3A4 در شرایط آزمایشگاهی (PMID 32425779) ← تغییر احتمالی متابولیسم ریفامپین و داروهای سوبسترای CYP3A4؛ شواهد انسانی ندارد.",
       "src": "PMC7204527 (PMID 32425779) — methanolic/ethanolic extracts moderately induced CYP3A4 mRNA in HepG2 (22-44% fold shift); no human study"
+     },
+     {
+      "kind": "pd",
+      "target": "تجمع پلاکتی",
+      "dir": "inhibit",
+      "drug_target": "Warfarin, Aspirin",
+      "text": "عصاره آبی ریحان در موش تجمع پلاکتی را مهار می‌کند.",
+      "src": "عصاره آبی Ocimum basilicum تجمع پلاکتی القاشده با ADP و ترومبین را در موش به‌صورت وابسته به دوز مهار می‌کند",
+      "evidence": "animal"
+     },
+     {
+      "kind": "pd",
+      "target": "قند خون",
+      "dir": "inhibit",
+      "drug_target": "Metformin, Glibenclamide",
+      "text": "عصاره آبی ریحان در موش‌های دیابتی قند خون را پایین آورد.",
+      "src": "عصاره آبی ریحان بنفش: −۳۷٪ قند خون روز ۱۴ و −۲۵٫۵٪ روز ۲۸ در موش‌های دیابتی استرپتوزوتوسین (ScienceDirect 2023, S2772753X23002502)",
+      "evidence": "animal"
      }
+    ],
+    "pd_tags": [
+     "ANTI_PLATELET",
+     "HYPO_GLYC"
     ]
    },
    "dill": {
@@ -5004,7 +5842,29 @@
       "drug_target": "",
       "text": "شوید ← کارون و لیمونن ← افزایش بیان CYP1A2 و CYP2C19 و P-gp در سلول‌های Caco-2 (فقط آزمایشگاهی) ← کاهش احتمالی سطح سوبسترای CYP1A2 (تئوفیلین) و CYP2C19 (امپرازول، کلوپیدوگرل)؛ اهمیت بالینی ثابت‌نشده.",
       "src": "Udomsak et al. (cited in Verscienta dill monograph) — dill up-regulated ABCB1 (P-glycoprotein) in Caco-2 cells"
+     },
+     {
+      "kind": "pd",
+      "target": "ادرار",
+      "dir": "induce",
+      "drug_target": "Furosemide, Hydrochlorothiazide",
+      "text": "شوید در پژوهش حیوانی (تک‌نگاشت WHO) اثر ادرارآور دارد.",
+      "src": "تک‌نگاشت WHO برای Anethum graveolens (WHO-VOL3: عصاره تزریقی در سگ ادرارآور بود؛ ۲٫۲ برابر برون‌ده ادرار)",
+      "evidence": "animal"
+     },
+     {
+      "kind": "pd",
+      "target": "فشار خون",
+      "dir": "inhibit",
+      "drug_target": "Amlodipine, Losartan",
+      "text": "شوید در پژوهش حیوانی فشار خون را پایین می‌آورد.",
+      "src": "تک‌نگاشت WHO برای Anethum graveolens (WHO-VOL3: فشار خون را پایین آورد)",
+      "evidence": "animal"
      }
+    ],
+    "pd_tags": [
+     "DIURETIC",
+     "HYPOTENSIVE"
     ]
    },
    "parsley": {
@@ -5054,6 +5914,9 @@
       "src": "Kreydiyyeh & Usta, Phytother Res 2002 (rat diuretic study)",
       "evidence": "animal"
      }
+    ],
+    "pd_tags": [
+     "DIURETIC"
     ]
    },
    "onion": {
@@ -5109,7 +5972,29 @@
       "drug_target": "",
       "text": "آویشن شیرازی ← کارواکرول و تیمول ← سوبسترای CYP2A6 در میکروزوم کبد انسان (آنزیم اصلی متابولیسم تیمول و کارواکرول) ← مهار یا القای تأییدشده‌ای برای CYPهای دارویی ثبت نشده است؛ اثر مستقیم بر داروهای مدل ثابت نشده است؛ وضعیت ناقص.",
       "src": "Dong et al. 2012, Pharmazie 67:1002–1006, doi:10.1691/ph.2012.2534 — CYP2A6 predominant enzyme for thymol/carvacrol metabolism in human liver microsomes"
+     },
+     {
+      "kind": "pd",
+      "target": "قند خون",
+      "dir": "inhibit",
+      "drug_target": "Metformin, Glibenclamide",
+      "text": "آویشن شیرازی در کارآزمایی انسانی مقاومت انسولینی و قند ناشتا را پایین آورد.",
+      "src": "Abolghasemi et al. 2020 (RCT ۹۲ بیمار دارای اضافه‌وزن، ۱٫۵–۳ گرم دو بار در روز، ۱۲ هفته: کاهش دور کمر، مقاومت انسولینی، FBG)؛ مرور Zataria multiflora، Asian Pac J Trop Biomed 2023;13:451-459, DOI 10.4103/2221-1691.389570",
+      "evidence": "human"
+     },
+     {
+      "kind": "pd",
+      "target": "ادرار",
+      "dir": "induce",
+      "drug_target": "Furosemide, Hydrochlorothiazide",
+      "text": "آویشن شیرازی در طب سنتی ادرارآور دانسته می‌شود.",
+      "src": "مرور Zataria multiflora ۲۰۲۳ (مصرف سنتی ادرارآور)",
+      "evidence": "traditional"
      }
+    ],
+    "pd_tags": [
+     "DIURETIC",
+     "HYPO_GLYC"
     ]
    },
    "echium": {
@@ -17182,8 +18067,42 @@
    "ddi_website_added": 142,
    "verdict_layers": "DH: documented RULES > mechanism chains (herb compound -> enzyme -> drug, incl. PD-tag chains: herb PD tag -> drug sensitive to that physiology) > insufficient. HH: documented pair > shared mechanism (same CYP inhibit/induce/substrate, shared PD tag, caffeine-additive) > insufficient. DD: DDInter > modelB > mechanism (CYP/P-gp/UGT modulation, shared PD flags, K_LOSS x Digoxin, LITHIUM_CLEAR x Lithium) > insufficient.",
    "model_note": "Model unchanged (same LightGBM v0.2, same 5-fold CV AUC 0.9556 / recall 0.8376); only coverage and verdict layers expand."
+  },
+  "provenance_v05": {
+   "date": "2026-12-03",
+   "herb_effects_added_round2": 44,
+   "transporter_roles": 74,
+   "transporter_drugs_with_role": 36,
+   "pd_tags_total": 67,
+   "pd_classes_new": [
+    "SEROTONIN"
+   ],
+   "pd_sensitivity_extensions_applied_in_page": {
+    "ANTI_PLATELET": [
+     "Ibuprofen",
+     "Celecoxib"
+    ],
+    "K_LOSS": [
+     "Salbutamol",
+     "Furosemide",
+     "Hydrochlorothiazide"
+    ],
+    "DIURETIC": [
+     "Furosemide"
+    ],
+    "HYPOTENSIVE": [
+     "Furosemide"
+    ]
+   },
+   "page_fixes": [
+    "herbProfile PD_TAG_FA[t.tag] -> PD_TAG_FA[t] (v0.4 bug: every pair of two tagged herbs got a false shared 'undefined' mechanism; 75 of the 493 HH-insufficient pairs were false)",
+    "findChains/ddMechanisms now also match transporter substrates / inhibitors / inducers (P-gp, BCRP, OATP1B1/1B3, OAT1/3, OCT2, MATE1/2-K, UGTs); UGT isoforms map to generic 'UGT'",
+    "OATP direction checked against the Crestor FDA label: cyclosporine (OATP1B1 inhibitor) raised rosuvastatin AUC 7-fold, so OATP inhibition is treated as raising plasma level, like CYP inhibition (the round-2 worker's opposite claim was not followed); the 4 OATP effect texts in herb_enrichment2.json (grapefruit/ginkgo x OATP1B1/1B3) were corrected at source to say plasma level rises, and the same correction was applied to build_enrichment2.py"
+   ],
+   "modelC": "Built and validated (train_modelC.py, modelC_validation.json) but NOT shipped: drug-holdout AUC 0.7010 < ship bar 0.75 (pair-split AUC 0.8127). Its probabilities are NOT in this file; the 17 drug-drug pairs stay 'insufficient' honestly.",
+   "model_note": "Model v0.2 unchanged (same LightGBM, same 5-fold CV AUC 0.9556 / recall 0.8376); v0.5 expands verdict layers only."
   }
- };;;
+ };;;;
 
       // ---------- rule engine (documented rules only) ----------
       var LEVELS = ['کم‌خطر در این الگو','احتیاط — پایش لازم است','خطر بالا','خطر بحرانی'];
@@ -17377,7 +18296,7 @@
       function noChainHtml(){
         return '<div class="layer"><h4>زنجیره مکانیسم</h4><p>برای این جفت، زنجیره مکانیسمی مستندی در منابع فاز اول ثبت نشده است.</p></div>';
       }
-      // ---------- mechanism chains: data-driven verdict layer (v0.4) ----------
+      // ---------- mechanism chains: data-driven verdict layer (v0.5) ----------
       // findChains returns every chain for a herb x drug pair. Each chain has
       // verdict:true only when the mechanism implies a real interaction (the
       // herb modulates an enzyme the drug is a substrate of, a PD effect
@@ -17393,14 +18312,37 @@
         function drugTargets(ef){
           return (ef.drug_target || '').split(',').map(function(s){ return s.trim(); }).filter(function(s){ return s; });
         }
-        function inhibits(enzObj, target){
-          if(!enzObj || !enzObj.inhibits) return false;
-          for(var i=0;i<enzObj.inhibits.length;i++) if(enzObj.inhibits[i].enzyme === target) return true;
+        // v0.5: transporter-aware matching. A drug is a substrate of a
+        // target if it is a CYP substrate, a transporter substrate, or (for
+        // UGT isoforms) a generic-UGT substrate. Inhibition/induction
+        // likewise checks the transporter lists. OATP1B1/1B3 inhibition
+        // RAISES plasma level (Crestor FDA label: cyclosporine, an OATP1B1
+        // inhibitor, raised rosuvastatin AUC 7-fold) — same direction as
+        // CYP inhibition; the opposite claim in the round-2 draft was
+        // checked against the label and not followed.
+        function isSub(enzObj, target){
+          if(!enzObj) return false;
+          if((enzObj.cyp || []).indexOf(target) >= 0) return true;
+          var tr = enzObj.transporters || {};
+          if((tr.substrate || []).indexOf(target) >= 0) return true;
+          if(target.indexOf('UGT') === 0 && (enzObj.cyp || []).indexOf('UGT') >= 0) return true;
+          if(target === 'UGT'){
+            var ss = tr.substrate || [];
+            for(var i=0;i<ss.length;i++) if(ss[i].indexOf('UGT') === 0) return true;
+          }
           return false;
         }
+        function inhibits(enzObj, target){
+          if(!enzObj) return false;
+          if(enzObj.inhibits) for(var i=0;i<enzObj.inhibits.length;i++) if(enzObj.inhibits[i].enzyme === target) return true;
+          var tr = enzObj.transporters || {};
+          return (tr.inhibitor || []).indexOf(target) >= 0;
+        }
         function induces(enzObj, target){
-          if(!enzObj || !enzObj.induces) return false;
-          return enzObj.induces.indexOf(target) >= 0;
+          if(!enzObj) return false;
+          if((enzObj.induces || []).indexOf(target) >= 0) return true;
+          var tr = enzObj.transporters || {};
+          return (tr.inducer || []).indexOf(target) >= 0;
         }
         herbData.effects.forEach(function(ef){
           var isEnz = (ef.kind === 'enzyme' || ef.kind === 'cyp');
@@ -17416,11 +18358,11 @@
             } else {
               chains.push({verdict:false, chain: herbData.fa+' ← سوبسترای '+ef.target+' است ← «'+drugFa+'» هم سوبسترای '+ef.target+' است ← تداخل بالینی مستند برای این جفت ثبت نشده است؛ مکانیسم زیر مربوط به «'+(ef.drug_target || '—')+'» است', text: ef.text, src: ef.src});
             }
-          } else if(isEnz && (ef.dir === 'induce' || ef.dir === 'inhibit') && enz && enz.cyp.indexOf(ef.target) >= 0){
+          } else if(isEnz && (ef.dir === 'induce' || ef.dir === 'inhibit') && enz && isSub(enz, ef.target)){
             var dirTxt = ef.dir === 'induce' ? 'القای '+ef.target : 'مهار '+ef.target;
             var outcome = ef.dir === 'induce' ? 'سطح «'+drugFa+'» پایین می‌آید' : 'سطح «'+drugFa+'» بالا می‌رود';
             chains.push({verdict:true, chain: herbData.fa+' ← '+dirTxt+' ← «'+drugFa+'» سوبسترای '+ef.target+' است ← '+outcome, text: ef.text, src: ef.src});
-          } else if(isEnz && ef.dir === 'substrate' && ef.kind === 'cyp' && enz && enz.cyp.indexOf(ef.target) >= 0){
+          } else if(isEnz && ef.dir === 'substrate' && ef.kind === 'cyp' && enz && isSub(enz, ef.target)){
             chains.push({verdict:false, chain: herbData.fa+' ← سوبسترای '+ef.target+' است (مکانیسم سمیت — گیاه قربانی است، نه مهارکننده) ← «'+drugFa+'» هم سوبسترای '+ef.target+' است ← تداخل بالینی مستند برای این جفت ثبت نشده است؛ مکانیسم زیر مربوط به «'+(ef.drug_target || '—')+'» است', text: ef.text, src: ef.src});
           } else if(ef.kind === 'pd'){
             var tail = null;
@@ -17441,15 +18383,16 @@
         // additive hypotension, hypoglycaemia, sedation, bleeding, liver load).
         // These are mechanism-based, never documented evidence for the pair.
         var PD_TAG_DRUGS = {
-          'ANTI_PLATELET': ['Warfarin','Aspirin','Clopidogrel'],
-          'K_LOSS': ['Digoxin'],
-          'DIURETIC': ['Digoxin','Lithium','Losartan','Amlodipine','Metoprolol','Atenolol','Nifedipine','Hydrochlorothiazide'],
+          'ANTI_PLATELET': ['Warfarin','Aspirin','Clopidogrel','Ibuprofen','Celecoxib'],
+          'K_LOSS': ['Digoxin','Salbutamol','Furosemide','Hydrochlorothiazide'],
+          'DIURETIC': ['Digoxin','Lithium','Losartan','Amlodipine','Metoprolol','Atenolol','Nifedipine','Hydrochlorothiazide','Furosemide'],
           'LAXATIVE': ['Digoxin','Lithium'],
-          'HYPOTENSIVE': ['Losartan','Amlodipine','Metoprolol','Atenolol','Nifedipine','Hydrochlorothiazide'],
+          'HYPOTENSIVE': ['Losartan','Amlodipine','Metoprolol','Atenolol','Nifedipine','Hydrochlorothiazide','Furosemide'],
           'HYPO_GLYC': ['Glibenclamide','Metformin','Pioglitazone'],
           'SEDATIVE': ['Alprazolam','Diazepam'],
           'HEPATOTOX': ['Methotrexate','Valproic acid','Atorvastatin','Simvastatin','Rosuvastatin'],
-          'THYROID': ['Levothyroxine']
+          'THYROID': ['Levothyroxine'],
+          'SEROTONIN': ['Fluoxetine','Citalopram','Sertraline','Amitriptyline']
         };
         var PD_TAG_WHY = {
           'ANTI_PLATELET': 'اثر ضدپلاکتی افزودنی؛ خطر خونریزی بیشتر می‌شود',
@@ -17460,7 +18403,8 @@
           'HYPO_GLYC': 'اثر کاهنده قند خون؛ افت قند افزودنی',
           'SEDATIVE': 'اثر آرام‌بخش؛ خواب‌آلودگی افزودنی',
           'HEPATOTOX': 'اثر سمی برای کبد؛ بار کبدی افزودنی',
-          'THYROID': 'اثر بر تیروئید؛ تداخل با درمان تیروئید'
+          'THYROID': 'اثر بر تیروئید؛ تداخل با درمان تیروئید',
+          'SEROTONIN': 'اثر سروتونرژیک؛ خطر سندرم سروتونین با داروهای سروتونرژیک'
         };
         (herbData.pd_tags || []).forEach(function(tag){
           if((PD_TAG_DRUGS[tag] || []).indexOf(drugEn) !== -1){
@@ -17567,6 +18511,19 @@
           ind(modE).forEach(function(en){
             if(subs(vicE).indexOf(en) >= 0) out.push({text:'«'+DRUG_FA[mod]+'» آنزیم '+en+' را القا می‌کند و «'+DRUG_FA[vic]+'» سوبسترای آن است؛ سطح «'+DRUG_FA[vic]+'» پایین می‌آید.', src: modE.note});
           });
+          // v0.5: transporter modulation (P-gp, BCRP, OATP1B1/1B3, OAT1/3,
+          // OCT2, MATE1/2-K, UGTs) — sourced from FDA labels / DrugBank.
+          // Transporter inhibition raises the victim's plasma level, as
+          // with CYP inhibition (Crestor label: OATP1B1 inhibition raised
+          // rosuvastatin AUC 7-fold).
+          ((modE.transporters||{}).inhibitor||[]).forEach(function(tr){
+            if(((vicE.transporters||{}).substrate||[]).indexOf(tr) >= 0)
+              out.push({text:'«'+DRUG_FA[mod]+'» ناقل '+tr+' را مهار می‌کند و «'+DRUG_FA[vic]+'» سوبسترای آن است؛ سطح «'+DRUG_FA[vic]+'» بالا می‌رود.', src: modE.transporters.src});
+          });
+          ((modE.transporters||{}).inducer||[]).forEach(function(tr){
+            if(((vicE.transporters||{}).substrate||[]).indexOf(tr) >= 0)
+              out.push({text:'«'+DRUG_FA[mod]+'» ناقل '+tr+' را القا می‌کند و «'+DRUG_FA[vic]+'» سوبسترای آن است؛ سطح «'+DRUG_FA[vic]+'» پایین می‌آید.', src: modE.transporters.src});
+          });
         });
         ['QT','BLEED','SEROTONIN','BRADY'].forEach(function(f){
           if(pdf(ea).indexOf(f) >= 0 && pdf(eb).indexOf(f) >= 0)
@@ -17605,7 +18562,7 @@
           var tr = translateSentence(sent);
           html += '<div class="layer"><h4>جمله مکانیسم — DDIMDL</h4><p class="sentence-en">'+sent+'</p>'+(tr ? '<p>'+tr+'</p>' : '')+'</div>';
         }
-        html += '<div class="layer"><h4>مدل هوش مصنوعی اروند v0.4</h4>';
+        html += '<div class="layer"><h4>مدل هوش مصنوعی اروند v0.5</h4>';
         if(pair){
           html += '<p>احتمال تداخل از نگاه مدل: <b>'+faNum3(pair.p)+'</b></p>' +
             '<p>مدل: LightGBM با ۱۳ فیچر (۸ شباهت ژاکارد + درجه گراف + امبدینگ طیفی گراف تداخل) — آموزش‌دیده روی دیتاست ZhangDDI (۵۴۸ دارو، ۴۸٬۵۸۴ تداخل DrugBank) — اعتبارسنجی ۵-fold: AUC ‏۰٫۹۵۶، یادآوری ۰٫۸۳۸، دقت (Precision) ‏۰٫۸۳۹، F1 ‏۰٫۸۳۸، AUPRC ‏۰٫۹۲۷</p>' +
@@ -17629,8 +18586,8 @@
       }
 
       // ---------- herb x herb ----------
-      // ---------- herb x herb: shared-mechanism layer (v0.4) ----------
-      var PD_TAG_FA = {ANTI_PLATELET:'تجمع پلاکتی', HYPO_GLYC:'قند خون', SEDATIVE:'آرام‌بخشی', DIURETIC:'ادرار', LAXATIVE:'ملین', HYPOTENSIVE:'فشار خون', THYROID:'تیروئید', K_LOSS:'پتاسیم خون', HEPATOTOX:'سمیت کبدی'};
+      // ---------- herb x herb: shared-mechanism layer (v0.5) ----------
+      var PD_TAG_FA = {ANTI_PLATELET:'تجمع پلاکتی', HYPO_GLYC:'قند خون', SEDATIVE:'آرام‌بخشی', DIURETIC:'ادرار', LAXATIVE:'ملین', HYPOTENSIVE:'فشار خون', THYROID:'تیروئید', K_LOSS:'پتاسیم خون', HEPATOTOX:'سمیت کبدی', SEROTONIN:'سروتونین'};
       // Herbs that contain caffeine (compounds field + PMC sources in the data):
       // green tea (EGCG + caffeine), caffeine itself, green coffee, guarana.
       var CAFFEINE_HERBS = {greentea:1, caffeine:1, greencoffee:1, guarana:1};
@@ -17647,7 +18604,7 @@
           }
         });
         (data.pd_tags || []).forEach(function(t){
-          var fa = PD_TAG_FA[t.tag] || t.tag;
+          var fa = PD_TAG_FA[t] || t;  // v0.5 fix: pd_tags are plain strings, not {tag} objects
           pd[fa] = 1;
         });
         return {inh:inh, ind:ind, sub:sub, pd:pd};

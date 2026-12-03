@@ -18879,7 +18879,11 @@
         };
         (herbData.pd_tags || []).forEach(function(tag){
           if((PD_TAG_DRUGS[tag] || []).indexOf(drugEn) !== -1){
-            chains.push({type:'pd_tag', verdict:true, text: herbData.fa + ' اثر ' + (PD_TAG_FA[tag] || tag) + ' دارد — ' + PD_TAG_WHY[tag] + ' (' + drugFa + ')'});
+            // v0.6.1 fix: a PD-tag chain MUST carry chain + src like every
+            // other chain — without them the renderer printed literal
+            // "undefined" (299 of 2,500 herb-drug panels). Chain text and
+            // source label are built from the same tag tables.
+            chains.push({type:'pd_tag', verdict:true, chain: herbData.fa + ' ← اثر ' + (PD_TAG_FA[tag] || tag) + ' ← «' + drugFa + '» به این اثر حساس است', text: herbData.fa + ' اثر ' + (PD_TAG_FA[tag] || tag) + ' دارد — ' + (PD_TAG_WHY[tag] || 'اثر فارماکودینامیک مشترک') + ' (' + drugFa + ')', src: 'مکانیسم فارماکودینامیک مستند — برچسب PD گیاه'});
           }
         });
         return chains;
@@ -18889,7 +18893,14 @@
         if(!chains.length) return noChainHtml();
         var html = '<div class="layer"><h4>زنجیره مکانیسم — مدل شبکه‌ای گیاه × دارو</h4><p>ترکیبات فعال '+MODEL_DATA.herb_effects[herbKey].fa+': '+MODEL_DATA.herb_effects[herbKey].compounds+'</p>';
         chains.forEach(function(c){
-          html += '<div class="chain"><b>'+c.chain+'</b>'+c.text+'<span class="src">منبع: '+c.src+'</span></div>';
+          // v0.6.1 fix: never interpolate a possibly-missing field raw —
+          // a chain without chain/src (e.g. a PD-tag chain) used to print
+          // literal "undefined". Fall back to the text, skip the source
+          // span when there is none, drop a chain with no text at all.
+          var chainTxt = c.chain || c.text || '';
+          if(!chainTxt) return;
+          var bodyTxt = (c.text && c.text !== chainTxt) ? c.text : '';
+          html += '<div class="chain"><b>'+chainTxt+'</b>'+bodyTxt+(c.src ? '<span class="src">منبع: '+c.src+'</span>' : '')+'</div>';
         });
         return html + '</div>';
       }
@@ -18900,15 +18911,19 @@
         var herbData = MODEL_DATA.herb_effects[herbKey];
         var drugFa = DRUG_FA[drugEn];
         var srcs = [];
-        chains.forEach(function(c){ if(srcs.indexOf(c.src) < 0) srcs.push(c.src); });
-        var summary = 'بر پایه مکانیسم، «'+herbData.fa+'» می‌تواند سطح یا اثر «'+drugFa+'» را تغییر دهد: '+chains[0].chain+'.';
+        // v0.6.1 fix: skip missing sources (never let undefined into the
+        // joined source list) and never interpolate a missing chain —
+        // fall back to the chain's text, or drop the fragment.
+        chains.forEach(function(c){ if(c.src && srcs.indexOf(c.src) < 0) srcs.push(c.src); });
+        var firstChain = chains[0].chain || chains[0].text || '';
+        var summary = 'بر پایه مکانیسم، «'+herbData.fa+'» می‌تواند سطح یا اثر «'+drugFa+'» را تغییر دهد' + (firstChain ? ': '+firstChain+'.' : '.');
         if(chains.length > 1) summary += ' به‌علاوه '+(chains.length-1)+' زنجیره مکانیسمی دیگر برای این جفت ثبت شده است (در بخش «زنجیره مکانیسم» پایین ببینید).';
         return {level:1,
           summary: summary,
           mech: 'زنجیره مکانیسم کامل در بخش پایین نمایش داده شده است. این حکم بر پایه اثر آنزیمی یا فارماکودینامیک مستندِ ماده موثره گیاه بر مسیر متابولیسم یا اثر دارو است — نه بر پایه یک گزارش بالینی مستقیم برای این ترکیب.',
           evidence: 'مبتنی بر مکانیسم — شواهد مستقیم برای این ترکیب نیست',
           action: 'این ترکیب را در پرونده بیمار ثبت کنید؛ در مصرف مداوم یا دوز بالا، با داروساز بالینی درباره پایش سطح دارو یا علائم مشورت کنید. نبودِ گزارش بالینی مستقیم به‌معنای بی‌خطر بودن نیست.',
-          src: srcs.join('؛ ')};
+          src: srcs.length ? srcs.join('؛ ') : 'مکانیسم فارماکودینامیک مستند — برچسب PD گیاه'};
       }
       function evaluateDH(){
         var drug = document.getElementById('drugSel').value;

@@ -132,6 +132,25 @@
       footer ul{margin:0;padding:0 18px 0 0}
       footer li{margin-bottom:4px}
 
+      /* ---------- Mode tabs + model layers ---------- */
+      .mode-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+      .mode-tabs button{flex:1 1 120px;min-height:46px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);
+        background:var(--card);color:var(--ink);font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer}
+      .mode-tabs button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+      .mode-tabs button:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+      .layer{border-top:1px dashed var(--line);margin-top:18px;padding-top:14px}
+      .layer h4{margin:0 0 8px;font-size:.98rem;font-weight:800}
+      .layer p{margin:0 0 8px;color:var(--ink-soft);font-size:.95rem}
+      .layer p:last-child{margin-bottom:0}
+      .sentence-en{direction:ltr;text-align:left;font-style:italic;background:var(--gray-bg);border-radius:10px;padding:10px 14px;color:var(--ink) !important}
+      .model-warn{background:var(--red-bg);border-radius:12px;padding:10px 14px;font-size:.88rem;color:var(--ink)}
+      .chain{background:var(--mint);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.92rem}
+      .chain b{display:block;margin-bottom:2px}
+      .chain .src{display:block;font-size:.8rem;color:var(--ink-soft);margin-top:6px}
+      .papers li,.limits li,.datasrc li{margin-bottom:8px}
+      .papers,.limits,.datasrc{margin:0;padding:0 20px 0 0;color:var(--ink-soft);font-size:.94rem}
+      .papers b,.limits b{color:var(--ink)}
+
       @media (max-width:860px){
         .hero-inner{grid-template-columns:1fr;padding:40px 0 48px}
         .hero h1{font-size:1.8rem;line-height:1.45}
@@ -191,6 +210,51 @@
           <form class="panel" id="checkForm">
             <h3>مشخصات مصرف</h3>
 
+            <div class="mode-tabs" role="group" aria-label="حالت تداخل‌سنج" id="modeTabs">
+              <button type="button" data-mode="dd" aria-pressed="false">دارو × دارو</button>
+              <button type="button" data-mode="dh" aria-pressed="true">دارو × گیاه</button>
+              <button type="button" data-mode="hh" aria-pressed="false">گیاه × گیاه</button>
+            </div>
+
+            <div id="pairDD" hidden>
+              <div class="field">
+                <label for="drug1Sel">۱) داروی اول</label>
+                <select id="drug1Sel"></select>
+              </div>
+              <div class="field">
+                <label for="drug2Sel">۲) داروی دوم</label>
+                <select id="drug2Sel"></select>
+              </div>
+            </div>
+
+            <div id="pairHH" hidden>
+              <div class="field">
+                <label for="herb1Sel">۱) گیاه اول</label>
+                <select id="herb1Sel">
+                  <option value="garlic">سیر</option>
+                  <option value="ginger">زنجبیل</option>
+                  <option value="greentea">چای سبز</option>
+                  <option value="licorice">شیرین‌بیان</option>
+                  <option value="stjohns">علف چای (گل راعی)</option>
+                  <option value="chamomile">بابونه آلمانی</option>
+                  <option value="caffeine">کافئین (چای و قهوه)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="herb2Sel">۲) گیاه دوم</label>
+                <select id="herb2Sel">
+                  <option value="ginger">زنجبیل</option>
+                  <option value="garlic">سیر</option>
+                  <option value="greentea">چای سبز</option>
+                  <option value="licorice">شیرین‌بیان</option>
+                  <option value="stjohns">علف چای (گل راعی)</option>
+                  <option value="chamomile">بابونه آلمانی</option>
+                  <option value="caffeine">کافئین (چای و قهوه)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="pairDH">
             <div class="field">
               <label for="drugSel">۱) داروی شیمیایی بیمار</label>
               <select id="drugSel">
@@ -214,8 +278,9 @@
                 <option value="ginger">زنجبیل</option>
               </select>
             </div>
+            </div>
 
-            <div class="field">
+            <div class="field dose-field">
               <label>۳) فرم مصرف</label>
               <div class="seg" role="group" aria-label="فرم مصرف" id="formSeg">
                 <button type="button" data-v="tea" aria-pressed="true">دمنوش خانگی</button>
@@ -224,7 +289,7 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field dose-field">
               <label>۴) مقدار مصرف روزانه</label>
               <div class="seg" role="group" aria-label="مقدار مصرف روزانه" id="amountSeg">
                 <button type="button" data-v="low" aria-pressed="true">کم و معمولی</button>
@@ -234,7 +299,7 @@
               <span class="hint" id="amountHint">مثلاً ۱ تا ۲ فنجان دمنوش در روز</span>
             </div>
 
-            <div class="field">
+            <div class="field dose-field">
               <label>۵) مدت و الگوی مصرف</label>
               <div class="seg" role="group" aria-label="مدت مصرف" id="durSeg">
                 <button type="button" data-v="once" aria-pressed="true">تک‌نوبت / چند روز</button>
@@ -400,6 +465,77 @@
       </div>
     </section>
 
+    <!-- ================= AI MODEL v0.1 ================= -->
+    <section id="model">
+      <div class="wrap">
+        <h2>مدل هوش مصنوعی اروند v0.1 — چطور ساخته شد؟</h2>
+        <p class="sec-sub">پشت این نسخه از MVP، یک مدل واقعی و آموزش‌دیده قرار گرفته است — نه یک مدل زبانی مولد. مدل اروند سه لایه دارد و هر لایه دقیقاً همان کاری را می‌کند که در مقالات مرجع این حوزه انجام شده است:</p>
+        <div class="grid3">
+          <div class="card">
+            <span class="step-num">۱</span>
+            <h3>موتور قواعد دوزمحور</h3>
+            <p>همان لایه موجود تداخل‌سنج دارو × گیاه: قواعد مستند بالینی با آستانه دوز، مدت و تغییر ناگهانی — چون دوز در هیچ مدل یادگیری ماشینی دنیا ورودی نیست، این لایه تمایز اصلی اروند است و شدت هرگز به مدل آماری سپرده نمی‌شود.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">۲</span>
+            <h3>پیش‌بینی دارو–دارو</h3>
+            <p>رگرسیون لجستیک آموزش‌دیده روی دیتاست ZhangDDI (۵۴۸ دارو، ۴۸٬۵۸۴ تداخل DrugBank) با ۸ ویژگی شباهت ژاکارد (شیمیایی، هدف، آنزیم، مسیر، عارضه و…)، در کنار جست‌وجوی پایگاه DDInter 1.0. احتمال مدل در همین صفحه و به‌صورت زنده از روی ضرایب آموزش‌دیده محاسبه می‌شود.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">۳</span>
+            <h3>مدل مکانیسم شبکه‌ای گیاه</h3>
+            <p>زنجیره «ترکیب فعال گیاه ← آنزیم/ناقل ← داروی سوبسترا» بر پایه جمله‌های مکانیسم DDIMDL و مسیرهای آنزیمی برچسب‌های رسمی FDA: اگر اثر مستند گیاه با مسیر کلیدی دارو هم‌پوشانی داشته باشد، زنجیره کامل با جهت اثر و منبع نمایش داده می‌شود.</p>
+          </div>
+        </div>
+
+        <div style="height:22px"></div>
+        <div class="grid2">
+          <div class="card">
+            <h3>کارنامه صادقانه مدل A (دارو–دارو)</h3>
+            <p>اعتبارسنجی متقاطع ۵-fold روی ۱۴۹٬۸۷۸ جفت دارویی دیتاست ZhangDDI:</p>
+            <div class="chips">
+              <span>AUC: ‏۰٫۶۹۹</span><span>AUPRC: ‏۰٫۴۹۶</span><span>دقت: ۰٫۶۹۱</span><span>صحت: ۰٫۵۵۸</span><span>یادآوری: ۰٫۲۱۹</span><span>F1: ‏۰٫۳۱۵</span>
+            </div>
+            <p>این یک مدل پایه (baseline) است، نه مدل پیشرفته؛ مدل‌های پیشرفته دنیا (DeepDDI، Decagon، شبکه‌های عصبی گرافی) به GPU و بک‌اند نیاز دارند و در یک سایت استاتیک اجرا نمی‌شوند. یادآوری ۰٫۲۱۹ یعنی مدل در آستانه ۰٫۵ حدود ۷۸٪ تداخل‌های واقعی را از دست می‌دهد — برای همین خروجی آن همیشه تابع جست‌وجوی DDInter است، نه جایگزین آن.</p>
+          </div>
+          <div class="card">
+            <h3>محدودیت‌هایی که پنهان نمی‌کنیم</h3>
+            <ul class="limits">
+              <li>دوز در هیچ مدل یادگیری ماشینی دنیا ورودی نیست؛ تمایز اروند همان قاعده دوزمحور لایه اول است.</li>
+              <li>پوشش گیاه–گیاه بسیار نازک است: در این نسخه فقط یک جفت مستند (سیر × زنجبیل) داریم و بقیه صادقانه «داده ناکافی» می‌خورند.</li>
+              <li>وارفارین و لیتیوم خارج از فضای آموزشی مدل A هستند؛ مدل فقط ۸ دارو را پوشش می‌دهد.</li>
+              <li>ترکیب و آماده‌سازی نهایی دیتاست‌ها به تیم بعدی سپرده شده و در این نسخه انجام نشده است؛ این نسخه با همان داده‌های تأییدشده پژوهش کار می‌کند.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:22px"></div>
+        <div class="grid2">
+          <div class="card">
+            <h3>مقالاتی که مدل از آن‌ها ساخته شده</h3>
+            <ul class="papers">
+              <li><b>DeepDDI</b> — Ryu و همکاران، PNAS 2018 — <span dir="ltr">doi:10.1073/pnas.1803294115</span></li>
+              <li><b>Decagon</b> — Zitnik و همکاران، Bioinformatics 2018 — <span dir="ltr">doi:10.1093/bioinformatics/bty294</span></li>
+              <li><b>DDIMDL</b> — Deng و همکاران، Bioinformatics 2020 — <span dir="ltr">doi:10.1093/bioinformatics/btaa501</span></li>
+              <li><b>تداخل گیاه–گیاه شبکه‌محور</b> — Wang و همکاران، Briefings in Bioinformatics 2021 — <span dir="ltr">doi:10.1093/bib/bbab106</span></li>
+              <li><b>مرور AI برای تداخل دارو–گیاه</b> — Spanakis و همکاران، Pharmaceuticals 2025 — <span dir="ltr">doi:10.3390/ph18030282</span></li>
+              <li><b>TCMSP</b> — Ru و همکاران، Journal of Cheminformatics 2014 — <span dir="ltr">doi:10.1186/1758-2946-6-13</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>منابع داده مدل</h3>
+            <ul class="datasrc">
+              <li><b>DDInter 1.0</b> — <span dir="ltr">ddinter.scbdd.com</span> — ۲۳۶٬۸۳۴ تداخل، ۱٬۸۳۳ دارو (مقاله NAR 2022) — مجوز CC-BY-NC-SA-4.0</li>
+              <li><b>ZhangDDI</b> — <span dir="ltr">github.com/zw9977129/drug-drug-interaction</span> — داده آموزشی مدل A، مشتق از DrugBank</li>
+              <li><b>DDIMDL</b> — <span dir="ltr">github.com/YifanDengWHU/DDIMDL</span> — جمله‌های مکانیسم تداخل</li>
+              <li><b>ChCh-Miner</b> — <span dir="ltr">snap.stanford.edu</span> — اعتبارسنجی متقابل تداخل‌های دارو–دارو</li>
+              <li><b>DeepDDI Zenodo</b> — رکورد 1205795 — مجوز CC-BY-4.0</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= DATA SOURCES ================= -->
     <section id="data">
       <div class="wrap">
@@ -503,6 +639,1053 @@
       }
       document.getElementById('herbSel').addEventListener('change', updateAmountHint);
       updateAmountHint();
+
+      // ---------- Arvand AI model data v0.1 (embedded verbatim) ----------
+      var MODEL_DATA = {
+ "version": "0.1",
+ "drugs": [
+  {
+   "en": "Warfarin",
+   "fa": "وارفارین"
+  },
+  {
+   "en": "Digoxin",
+   "fa": "دیگوکسین"
+  },
+  {
+   "en": "Lithium",
+   "fa": "لیتیوم"
+  },
+  {
+   "en": "Cyclosporine",
+   "fa": "سیکلوسپورین"
+  },
+  {
+   "en": "Metformin",
+   "fa": "متفورمین"
+  },
+  {
+   "en": "Simvastatin",
+   "fa": "سیمواستاتین"
+  },
+  {
+   "en": "Amiodarone",
+   "fa": "آمیودارون"
+  },
+  {
+   "en": "Fluoxetine",
+   "fa": "فلوکستین"
+  },
+  {
+   "en": "Omeprazole",
+   "fa": "امپرازول"
+  },
+  {
+   "en": "Aspirin",
+   "fa": "آسپرین"
+  },
+  {
+   "en": "Atorvastatin",
+   "fa": "آتورواستاتین"
+  },
+  {
+   "en": "Amlodipine",
+   "fa": "آملودیپین"
+  },
+  {
+   "en": "Clopidogrel",
+   "fa": "کلوپیدوگرل"
+  },
+  {
+   "en": "Carbamazepine",
+   "fa": "کاربامازپین"
+  },
+  {
+   "en": "Phenytoin",
+   "fa": "فنی‌توئین"
+  },
+  {
+   "en": "Methotrexate",
+   "fa": "متوترکسات"
+  },
+  {
+   "en": "Ketoconazole",
+   "fa": "کتوکونازول"
+  },
+  {
+   "en": "Clarithromycin",
+   "fa": "کلاریترومایسین"
+  },
+  {
+   "en": "Verapamil",
+   "fa": "وراپامیل"
+  },
+  {
+   "en": "Rifampin",
+   "fa": "ریفامپین"
+  },
+  {
+   "en": "Tacrolimus",
+   "fa": "تاکرولیموس"
+  },
+  {
+   "en": "Theophylline",
+   "fa": "تئوفیلین"
+  }
+ ],
+ "modelA": {
+  "name": "ZhangDDI logistic regression (8 Jaccard features)",
+  "features": [
+   "chem",
+   "target",
+   "enzyme",
+   "pathway",
+   "sideeffect",
+   "offsideeffect",
+   "indication",
+   "transporter"
+  ],
+  "coef": [
+   0.084357,
+   -0.02812,
+   0.099579,
+   0.071369,
+   0.198734,
+   0.518288,
+   0.18027,
+   0.13941
+  ],
+  "intercept": -0.795087,
+  "mean": [
+   0.528155,
+   0.017578,
+   0.062603,
+   0.10615,
+   0.287959,
+   0.18107,
+   0.03249,
+   0.036154
+  ],
+  "std": [
+   0.2031,
+   0.113702,
+   0.196328,
+   0.226815,
+   0.175826,
+   0.103502,
+   0.106166,
+   0.163944
+  ],
+  "cv": {
+   "auc": 0.6993,
+   "auc_sd": 0.0037,
+   "auprc": 0.4962,
+   "auprc_sd": 0.0045,
+   "accuracy": 0.6905,
+   "accuracy_sd": 0.0016,
+   "precision": 0.5576,
+   "precision_sd": 0.0066,
+   "recall": 0.219,
+   "recall_sd": 0.0022,
+   "f1": 0.3145,
+   "f1_sd": 0.0031
+  },
+  "n_pairs": 149878,
+  "n_positive": 48584,
+  "source": "ZhangDDI dataset (zw9977129/drug-drug-interaction, GitHub), DrugBank-derived, 548 drugs"
+ },
+ "modelA_pairs": {
+  "Metformin|Simvastatin": {
+   "features": [
+    0.25,
+    0.0,
+    0.0,
+    0.1111,
+    0.2857,
+    0.2228,
+    0.1176,
+    0.0
+   ],
+   "p": 0.3507,
+   "label": 1
+  },
+  "Metformin|Omeprazole": {
+   "features": [
+    0.1043,
+    0.0,
+    0.0,
+    0.0,
+    0.24,
+    0.2488,
+    0.0,
+    0.0
+   ],
+   "p": 0.303,
+   "label": 1
+  },
+  "Metformin|Phenytoin": {
+   "features": [
+    0.125,
+    0.0,
+    0.0,
+    0.0,
+    0.1931,
+    0.152,
+    0.0,
+    0.0
+   ],
+   "p": 0.2039,
+   "label": 1
+  },
+  "Fluoxetine|Metformin": {
+   "features": [
+    0.1121,
+    0.0,
+    0.0,
+    0.0,
+    0.1167,
+    0.2055,
+    0.0,
+    0.0
+   ],
+   "p": 0.234,
+   "label": 1
+  },
+  "Fluoxetine|Simvastatin": {
+   "features": [
+    0.4397,
+    0.0,
+    0.5714,
+    0.0,
+    0.15,
+    0.1982,
+    0.0156,
+    1.0
+   ],
+   "p": 0.5294,
+   "label": 1
+  },
+  "Fluoxetine|Omeprazole": {
+   "features": [
+    0.8621,
+    0.0,
+    0.5714,
+    0.0,
+    0.3021,
+    0.2491,
+    0.0781,
+    1.0
+   ],
+   "p": 0.6956,
+   "label": 1
+  },
+  "Fluoxetine|Phenytoin": {
+   "features": [
+    0.5948,
+    0.0,
+    0.5714,
+    0.0,
+    0.3458,
+    0.1927,
+    0.0312,
+    1.0
+   ],
+   "p": 0.5994,
+   "label": 1
+  },
+  "Omeprazole|Simvastatin": {
+   "features": [
+    0.2227,
+    0.0,
+    0.3,
+    0.0,
+    0.272,
+    0.2413,
+    0.0417,
+    0.3333
+   ],
+   "p": 0.4308,
+   "label": 1
+  },
+  "Omeprazole|Phenytoin": {
+   "features": [
+    0.7981,
+    0.0,
+    0.5556,
+    0.0,
+    0.3668,
+    0.2222,
+    0.1,
+    0.3333
+   ],
+   "p": 0.55,
+   "label": 1
+  },
+  "Aspirin|Metformin": {
+   "features": [
+    0.0522,
+    0.0556,
+    0.0,
+    0.0909,
+    0.2794,
+    0.2682,
+    0.0,
+    0.0
+   ],
+   "p": 0.3322,
+   "label": 1
+  },
+  "Aspirin|Simvastatin": {
+   "features": [
+    0.5391,
+    0.0,
+    1.0,
+    0.0808,
+    0.3088,
+    0.3017,
+    0.0357,
+    0.0
+   ],
+   "p": 0.5704,
+   "label": 1
+  },
+  "Aspirin|Fluoxetine": {
+   "features": [
+    0.7391,
+    0.0,
+    0.0,
+    0.0101,
+    0.5735,
+    0.3911,
+    0.0357,
+    0.0
+   ],
+   "p": 0.642,
+   "label": 1
+  },
+  "Aspirin|Omeprazole": {
+   "features": [
+    0.7043,
+    0.0,
+    1.0,
+    0.0,
+    0.4265,
+    0.3436,
+    0.0,
+    0.0
+   ],
+   "p": 0.6477,
+   "label": 1
+  },
+  "Aspirin|Carbamazepine": {
+   "features": [
+    0.4783,
+    0.0,
+    1.0,
+    0.0,
+    0.4559,
+    0.3017,
+    0.0714,
+    0.0
+   ],
+   "p": 0.6129,
+   "label": 1
+  },
+  "Aspirin|Phenytoin": {
+   "features": [
+    0.5565,
+    0.0,
+    1.0,
+    0.0,
+    0.4706,
+    0.1872,
+    0.0,
+    0.0
+   ],
+   "p": 0.4536,
+   "label": 1
+  },
+  "Amlodipine|Metformin": {
+   "features": [
+    0.1048,
+    0.0,
+    0.0,
+    0.0571,
+    0.3864,
+    0.1558,
+    0.1053,
+    0.0
+   ],
+   "p": 0.2816,
+   "label": 1
+  },
+  "Amlodipine|Simvastatin": {
+   "features": [
+    0.5161,
+    0.0,
+    0.5,
+    0.0286,
+    0.3939,
+    0.2025,
+    0.3684,
+    1.0
+   ],
+   "p": 0.7347,
+   "label": 1
+  },
+  "Amlodipine|Fluoxetine": {
+   "features": [
+    0.7155,
+    0.0,
+    0.7143,
+    1.0,
+    0.2125,
+    0.18,
+    0.0,
+    1.0
+   ],
+   "p": 0.6394,
+   "label": 1
+  },
+  "Amlodipine|Omeprazole": {
+   "features": [
+    0.6694,
+    0.0,
+    0.6,
+    0.0,
+    0.7121,
+    0.2648,
+    0.0,
+    1.0
+   ],
+   "p": 0.7632,
+   "label": 1
+  },
+  "Amlodipine|Aspirin": {
+   "features": [
+    0.6957,
+    0.0,
+    1.0,
+    0.1414,
+    0.3235,
+    0.2486,
+    0.0,
+    0.0
+   ],
+   "p": 0.5145,
+   "label": 1
+  },
+  "Amlodipine|Carbamazepine": {
+   "features": [
+    0.5403,
+    0.0,
+    0.6,
+    0.0286,
+    0.6515,
+    0.2897,
+    0.0,
+    1.0
+   ],
+   "p": 0.7653,
+   "label": 1
+  },
+  "Amlodipine|Phenytoin": {
+   "features": [
+    0.6129,
+    0.0,
+    0.6,
+    0.0571,
+    0.5227,
+    0.1838,
+    0.0,
+    1.0
+   ],
+   "p": 0.633,
+   "label": 1
+  },
+  "Carbamazepine|Metformin": {
+   "features": [
+    0.1429,
+    0.0,
+    0.0,
+    0.0,
+    0.2072,
+    0.1529,
+    0.0333,
+    0.0
+   ],
+   "p": 0.218,
+   "label": 1
+  },
+  "Carbamazepine|Simvastatin": {
+   "features": [
+    0.3673,
+    0.0,
+    0.875,
+    0.0,
+    0.2467,
+    0.1634,
+    0.0,
+    0.6667
+   ],
+   "p": 0.4668,
+   "label": 1
+  },
+  "Carbamazepine|Fluoxetine": {
+   "features": [
+    0.569,
+    0.0,
+    0.7143,
+    0.0,
+    0.3312,
+    0.3545,
+    0.0938,
+    1.0
+   ],
+   "p": 0.7965,
+   "label": 1
+  },
+  "Carbamazepine|Omeprazole": {
+   "features": [
+    0.4218,
+    0.0,
+    0.4,
+    0.0,
+    0.444,
+    0.3259,
+    0.0,
+    0.3333
+   ],
+   "p": 0.5991,
+   "label": 1
+  },
+  "Carbamazepine|Phenytoin": {
+   "features": [
+    0.7596,
+    0.5,
+    0.6667,
+    0.5,
+    0.4556,
+    0.3626,
+    0.3,
+    0.6667
+   ],
+   "p": 0.8456,
+   "label": 1
+  },
+  "Phenytoin|Simvastatin": {
+   "features": [
+    0.4519,
+    0.0,
+    0.6667,
+    0.0,
+    0.1892,
+    0.2018,
+    0.1,
+    0.6667
+   ],
+   "p": 0.5233,
+   "label": 1
+  }
+ },
+ "ddi": {
+  "Clarithromycin|Metformin": "Moderate",
+  "Digoxin|Metformin": "Moderate",
+  "Lithium|Metformin": "Moderate",
+  "Metformin|Phenytoin": "Moderate",
+  "Metformin|Rifampin": "Moderate",
+  "Metformin|Tacrolimus": "Moderate",
+  "Metformin|Verapamil": "Moderate",
+  "Metformin|Warfarin": "Moderate",
+  "Amiodarone|Clarithromycin": "Major",
+  "Amiodarone|Simvastatin": "Major",
+  "Amlodipine|Aspirin": "Moderate",
+  "Amlodipine|Clarithromycin": "Moderate",
+  "Amlodipine|Simvastatin": "Major",
+  "Atorvastatin|Clarithromycin": "Major",
+  "Aspirin|Clopidogrel": "Moderate",
+  "Aspirin|Cyclosporine": "Moderate",
+  "Aspirin|Digoxin": "Moderate",
+  "Aspirin|Fluoxetine": "Moderate",
+  "Aspirin|Lithium": "Minor",
+  "Aspirin|Methotrexate": "Major",
+  "Aspirin|Omeprazole": "Minor",
+  "Aspirin|Phenytoin": "Minor",
+  "Aspirin|Verapamil": "Moderate",
+  "Aspirin|Warfarin": "Major",
+  "Atorvastatin|Omeprazole": "Moderate",
+  "Clarithromycin|Omeprazole": "Minor",
+  "Clopidogrel|Omeprazole": "Major",
+  "Ketoconazole|Omeprazole": "Moderate",
+  "Omeprazole|Phenytoin": "Moderate",
+  "Omeprazole|Rifampin": "Moderate",
+  "Omeprazole|Simvastatin": "Moderate",
+  "Omeprazole|Tacrolimus": "Major",
+  "Omeprazole|Theophylline": "Moderate",
+  "Atorvastatin|Simvastatin": "Moderate",
+  "Carbamazepine|Clarithromycin": "Major",
+  "Carbamazepine|Simvastatin": "Moderate",
+  "Clarithromycin|Clopidogrel": "Moderate",
+  "Clarithromycin|Cyclosporine": "Major",
+  "Clarithromycin|Digoxin": "Major",
+  "Clarithromycin|Fluoxetine": "Moderate",
+  "Clarithromycin|Ketoconazole": "Moderate",
+  "Clarithromycin|Lithium": "Moderate",
+  "Clarithromycin|Methotrexate": "Moderate",
+  "Clarithromycin|Phenytoin": "Moderate",
+  "Clarithromycin|Rifampin": "Moderate",
+  "Clarithromycin|Simvastatin": "Major",
+  "Clarithromycin|Tacrolimus": "Major",
+  "Clarithromycin|Theophylline": "Moderate",
+  "Clarithromycin|Verapamil": "Moderate",
+  "Clarithromycin|Warfarin": "Major",
+  "Simvastatin|Verapamil": "Major",
+  "Cyclosporine|Omeprazole": "Moderate",
+  "Cyclosporine|Simvastatin": "Major",
+  "Digoxin|Omeprazole": "Moderate",
+  "Methotrexate|Omeprazole": "Major",
+  "Omeprazole|Warfarin": "Moderate",
+  "Methotrexate|Simvastatin": "Moderate",
+  "Simvastatin|Warfarin": "Minor",
+  "Rifampin|Simvastatin": "Major",
+  "Ketoconazole|Simvastatin": "Major",
+  "Simvastatin|Tacrolimus": "Moderate",
+  "Cyclosporine|Metformin": "Unknown",
+  "Phenytoin|Simvastatin": "Unknown",
+  "Metformin|Theophylline": "Unknown",
+  "Simvastatin|Theophylline": "Unknown",
+  "Aspirin|Theophylline": "Unknown",
+  "Metformin|Omeprazole": "Unknown",
+  "Metformin|Methotrexate": "Unknown",
+  "Metformin|Simvastatin": "Unknown",
+  "Amlodipine|Metformin": "Unknown",
+  "Amlodipine|Omeprazole": "Unknown",
+  "Digoxin|Simvastatin": "Unknown",
+  "Fluoxetine|Metformin": "Unknown",
+  "Fluoxetine|Omeprazole": "Unknown",
+  "Fluoxetine|Simvastatin": "Unknown",
+  "Carbamazepine|Metformin": "Unknown",
+  "Carbamazepine|Omeprazole": "Unknown",
+  "Omeprazole|Verapamil": "Unknown",
+  "Clopidogrel|Metformin": "Unknown",
+  "Clopidogrel|Simvastatin": "Unknown",
+  "Aspirin|Metformin": "Unknown",
+  "Aspirin|Carbamazepine": "Unknown",
+  "Aspirin|Simvastatin": "Unknown",
+  "Aspirin|Tacrolimus": "Unknown",
+  "Aspirin|Ketoconazole": "Unknown",
+  "Aspirin|Rifampin": "Unknown",
+  "Aspirin|Atorvastatin": "Unknown",
+  "Aspirin|Clarithromycin": "Unknown",
+  "Ketoconazole|Metformin": "Unknown",
+  "Atorvastatin|Metformin": "Unknown",
+  "Amiodarone|Metformin": "Unknown",
+  "Amiodarone|Omeprazole": "Unknown",
+  "Amiodarone|Aspirin": "Unknown",
+  "Amiodarone|Clopidogrel": "Moderate",
+  "Amiodarone|Warfarin": "Major",
+  "Atorvastatin|Clopidogrel": "Moderate",
+  "Atorvastatin|Warfarin": "Minor",
+  "Carbamazepine|Warfarin": "Moderate",
+  "Clopidogrel|Fluoxetine": "Major",
+  "Clopidogrel|Ketoconazole": "Moderate",
+  "Clopidogrel|Phenytoin": "Minor",
+  "Clopidogrel|Rifampin": "Moderate",
+  "Clopidogrel|Warfarin": "Major",
+  "Cyclosporine|Warfarin": "Moderate",
+  "Fluoxetine|Warfarin": "Moderate",
+  "Methotrexate|Warfarin": "Minor",
+  "Rifampin|Warfarin": "Major",
+  "Ketoconazole|Warfarin": "Moderate",
+  "Phenytoin|Warfarin": "Moderate",
+  "Theophylline|Warfarin": "Unknown",
+  "Clopidogrel|Theophylline": "Unknown",
+  "Amlodipine|Warfarin": "Unknown",
+  "Amlodipine|Clopidogrel": "Unknown",
+  "Digoxin|Warfarin": "Unknown",
+  "Carbamazepine|Clopidogrel": "Unknown",
+  "Verapamil|Warfarin": "Unknown",
+  "Clopidogrel|Verapamil": "Unknown",
+  "Clopidogrel|Cyclosporine": "Unknown",
+  "Clopidogrel|Digoxin": "Unknown",
+  "Clopidogrel|Methotrexate": "Unknown",
+  "Clopidogrel|Tacrolimus": "Unknown",
+  "Tacrolimus|Warfarin": "Unknown",
+  "Amiodarone|Ketoconazole": "Major",
+  "Amiodarone|Tacrolimus": "Major",
+  "Amlodipine|Ketoconazole": "Moderate",
+  "Amlodipine|Tacrolimus": "Moderate",
+  "Atorvastatin|Ketoconazole": "Major",
+  "Atorvastatin|Tacrolimus": "Moderate",
+  "Carbamazepine|Ketoconazole": "Moderate",
+  "Carbamazepine|Tacrolimus": "Major",
+  "Ketoconazole|Verapamil": "Moderate",
+  "Tacrolimus|Verapamil": "Moderate",
+  "Cyclosporine|Ketoconazole": "Major",
+  "Cyclosporine|Tacrolimus": "Major",
+  "Digoxin|Ketoconazole": "Moderate",
+  "Ketoconazole|Theophylline": "Minor",
+  "Tacrolimus|Theophylline": "Moderate",
+  "Fluoxetine|Ketoconazole": "Moderate",
+  "Fluoxetine|Tacrolimus": "Moderate",
+  "Ketoconazole|Methotrexate": "Moderate",
+  "Methotrexate|Tacrolimus": "Major",
+  "Ketoconazole|Lithium": "Moderate",
+  "Ketoconazole|Phenytoin": "Moderate",
+  "Lithium|Tacrolimus": "Major",
+  "Phenytoin|Tacrolimus": "Major",
+  "Ketoconazole|Rifampin": "Major",
+  "Rifampin|Tacrolimus": "Major",
+  "Ketoconazole|Tacrolimus": "Major",
+  "Digoxin|Tacrolimus": "Unknown",
+  "Amiodarone|Cyclosporine": "Moderate",
+  "Amiodarone|Methotrexate": "Moderate",
+  "Amlodipine|Cyclosporine": "Moderate",
+  "Atorvastatin|Cyclosporine": "Major",
+  "Atorvastatin|Methotrexate": "Moderate",
+  "Carbamazepine|Cyclosporine": "Major",
+  "Carbamazepine|Methotrexate": "Moderate",
+  "Cyclosporine|Verapamil": "Moderate",
+  "Cyclosporine|Digoxin": "Moderate",
+  "Cyclosporine|Fluoxetine": "Moderate",
+  "Cyclosporine|Methotrexate": "Moderate",
+  "Cyclosporine|Phenytoin": "Moderate",
+  "Cyclosporine|Rifampin": "Major",
+  "Digoxin|Methotrexate": "Moderate",
+  "Methotrexate|Theophylline": "Moderate",
+  "Methotrexate|Phenytoin": "Moderate",
+  "Methotrexate|Rifampin": "Moderate",
+  "Amlodipine|Methotrexate": "Unknown",
+  "Fluoxetine|Methotrexate": "Unknown",
+  "Methotrexate|Verapamil": "Unknown",
+  "Amiodarone|Theophylline": "Moderate",
+  "Carbamazepine|Theophylline": "Moderate",
+  "Theophylline|Verapamil": "Moderate",
+  "Lithium|Theophylline": "Moderate",
+  "Phenytoin|Theophylline": "Moderate",
+  "Rifampin|Theophylline": "Moderate",
+  "Amlodipine|Theophylline": "Unknown",
+  "Digoxin|Theophylline": "Unknown",
+  "Fluoxetine|Theophylline": "Unknown",
+  "Atorvastatin|Theophylline": "Unknown"
+ },
+ "sentences": {
+  "Amiodarone|Amlodipine": "The metabolism of Amlodipine can be decreased when combined with Amiodarone",
+  "Amiodarone|Atorvastatin": "The risk or severity of adverse effects can be increased when Atorvastatin is combined with Amiodarone",
+  "Amiodarone|Carbamazepine": "The metabolism of Carbamazepine can be increased when combined with Amiodarone",
+  "Amiodarone|Clarithromycin": "Clarithromycin may increase the QTc-prolonging activities of Amiodarone",
+  "Amiodarone|Clopidogrel": "The therapeutic efficacy of Clopidogrel can be decreased when used in combination with Amiodarone",
+  "Amiodarone|Cyclosporine": "The serum concentration of Cyclosporine can be increased when it is combined with Amiodarone",
+  "Amiodarone|Digoxin": "The serum concentration of Digoxin can be increased when it is combined with Amiodarone",
+  "Amiodarone|Fluoxetine": "The risk or severity of QTc prolongation can be increased when Amiodarone is combined with Fluoxetine",
+  "Amiodarone|Ketoconazole": "The metabolism of Ketoconazole can be decreased when combined with Amiodarone",
+  "Amlodipine|Atorvastatin": "The risk or severity of adverse effects can be increased when Atorvastatin is combined with Amlodipine",
+  "Amlodipine|Carbamazepine": "The metabolism of Carbamazepine can be increased when combined with Amlodipine",
+  "Amlodipine|Clarithromycin": "The metabolism of Clarithromycin can be decreased when combined with Amlodipine",
+  "Amlodipine|Clopidogrel": "The therapeutic efficacy of Clopidogrel can be decreased when used in combination with Amlodipine",
+  "Amlodipine|Cyclosporine": "The metabolism of Cyclosporine can be decreased when combined with Amlodipine",
+  "Amlodipine|Ketoconazole": "The metabolism of Ketoconazole can be decreased when combined with Amlodipine",
+  "Atorvastatin|Carbamazepine": "The metabolism of Atorvastatin can be increased when combined with Carbamazepine",
+  "Atorvastatin|Clarithromycin": "The serum concentration of Atorvastatin can be increased when it is combined with Clarithromycin",
+  "Atorvastatin|Cyclosporine": "The serum concentration of Atorvastatin can be increased when it is combined with Cyclosporine",
+  "Atorvastatin|Digoxin": "The serum concentration of Digoxin can be increased when it is combined with Atorvastatin",
+  "Atorvastatin|Fluoxetine": "The risk or severity of adverse effects can be increased when Atorvastatin is combined with Fluoxetine",
+  "Atorvastatin|Ketoconazole": "The serum concentration of Atorvastatin can be increased when it is combined with Ketoconazole",
+  "Carbamazepine|Clarithromycin": "The serum concentration of the active metabolites of Clarithromycin can be increased when Carbamazepine is used in combination with Clarithromycin",
+  "Carbamazepine|Clopidogrel": "The metabolism of Carbamazepine can be increased when combined with Clopidogrel",
+  "Carbamazepine|Cyclosporine": "The serum concentration of Carbamazepine can be decreased when it is combined with Cyclosporine",
+  "Carbamazepine|Digoxin": "The metabolism of Carbamazepine can be increased when combined with Digoxin",
+  "Carbamazepine|Fluoxetine": "The metabolism of Carbamazepine can be decreased when combined with Fluoxetine",
+  "Carbamazepine|Ketoconazole": "The metabolism of Ketoconazole can be increased when combined with Carbamazepine",
+  "Clarithromycin|Clopidogrel": "The metabolism of Clopidogrel can be decreased when combined with Clarithromycin",
+  "Clarithromycin|Cyclosporine": "The metabolism of Cyclosporine can be decreased when combined with Clarithromycin",
+  "Clarithromycin|Digoxin": "The metabolism of Digoxin can be decreased when combined with Clarithromycin",
+  "Clarithromycin|Fluoxetine": "Clarithromycin may increase the QTc-prolonging activities of Fluoxetine",
+  "Clarithromycin|Ketoconazole": "The metabolism of Ketoconazole can be decreased when combined with Clarithromycin",
+  "Clopidogrel|Cyclosporine": "The metabolism of Clopidogrel can be decreased when combined with Cyclosporine",
+  "Clopidogrel|Fluoxetine": "The serum concentration of the active metabolites of Clopidogrel can be reduced when Fluoxetine is used in combination with Clopidogrel resulting in a loss in efficacy.",
+  "Clopidogrel|Ketoconazole": "The serum concentration of the active metabolites of Ketoconazole can be reduced when Clopidogrel is used in combination with Ketoconazole resulting in a loss in efficacy.",
+  "Cyclosporine|Digoxin": "The serum concentration of Digoxin can be increased when it is combined with Cyclosporine",
+  "Cyclosporine|Fluoxetine": "The metabolism of Cyclosporine can be decreased when combined with Fluoxetine",
+  "Cyclosporine|Ketoconazole": "The metabolism of Ketoconazole can be decreased when combined with Cyclosporine",
+  "Cyclosporine|Methotrexate": "The serum concentration of Methotrexate can be increased when it is combined with Cyclosporine",
+  "Digoxin|Ketoconazole": "The metabolism of Digoxin can be decreased when combined with Ketoconazole",
+  "Digoxin|Methotrexate": "Digoxin may decrease the cardiotoxic activities of Methotrexate",
+  "Fluoxetine|Ketoconazole": "The metabolism of Fluoxetine can be decreased when combined with Ketoconazole"
+ },
+ "enzymes": {
+  "Warfarin": {
+   "cyp": [
+    "CYP2C9",
+    "CYP1A2",
+    "CYP3A4"
+   ],
+   "note": "S-وارفارین عمدتاً CYP2C9؛ R-وارفارین CYP1A2 و CYP3A4 — برچسب FDA"
+  },
+  "Digoxin": {
+   "cyp": [
+    "P-gp"
+   ],
+   "note": "سوبسترای P-gp؛ متابولیسم CYP ناچیز — برچسب FDA"
+  },
+  "Lithium": {
+   "cyp": [],
+   "note": "بدون متابولیسم CYP؛ دفع کامل کلیوی — برچسب FDA"
+  },
+  "Cyclosporine": {
+   "cyp": [
+    "CYP3A4",
+    "CYP3A5",
+    "P-gp"
+   ],
+   "note": "سوبسترای CYP3A4/3A5 و P-gp — برچسب FDA"
+  },
+  "Metformin": {
+   "cyp": [],
+   "note": "بدون متابولیسم CYP؛ دفع کلیوی از مسیر OCT2/MATE — برچسب FDA"
+  },
+  "Simvastatin": {
+   "cyp": [
+    "CYP3A4"
+   ],
+   "note": "سوبسترای CYP3A4 — برچسب FDA"
+  },
+  "Amiodarone": {
+   "cyp": [
+    "CYP3A4",
+    "CYP2C8",
+    "CYP1A2",
+    "CYP2D6"
+   ],
+   "note": "سوبسترا و مهارکننده CYP3A4 و CYP2C8 — برچسب FDA"
+  },
+  "Fluoxetine": {
+   "cyp": [
+    "CYP2D6",
+    "CYP2C9",
+    "CYP2C19"
+   ],
+   "note": "سوبسترا و مهارکننده قوی CYP2D6 — برچسب FDA"
+  },
+  "Omeprazole": {
+   "cyp": [
+    "CYP2C19",
+    "CYP3A4"
+   ],
+   "note": "سوبسترای CYP2C19 و CYP3A4 — برچسب FDA"
+  },
+  "Aspirin": {
+   "cyp": [],
+   "note": "هیدرولیز با استرازها؛ مهار COX-1 — برچسب FDA"
+  },
+  "Atorvastatin": {
+   "cyp": [
+    "CYP3A4"
+   ],
+   "note": "سوبسترای CYP3A4 — برچسب FDA"
+  },
+  "Amlodipine": {
+   "cyp": [
+    "CYP3A4",
+    "CYP3A5"
+   ],
+   "note": "سوبسترای CYP3A4/3A5 — برچسب FDA"
+  },
+  "Clopidogrel": {
+   "cyp": [
+    "CYP2C19",
+    "CYP3A4",
+    "CYP2B6"
+   ],
+   "note": "پیش‌دارو؛ فعال‌سازی وابسته به CYP2C19 — برچسب FDA"
+  },
+  "Carbamazepine": {
+   "cyp": [
+    "CYP3A4",
+    "CYP2C8"
+   ],
+   "note": "سوبسترا و القاکننده CYP3A4 (خودالقایی) — برچسب FDA"
+  },
+  "Phenytoin": {
+   "cyp": [
+    "CYP2C9",
+    "CYP2C19"
+   ],
+   "note": "سوبسترای CYP2C9 و CYP2C19 — برچسب FDA"
+  },
+  "Methotrexate": {
+   "cyp": [],
+   "note": "بدون CYP عمده؛ آلدئید اکسیداز و پلی‌گلوتاماسیون — برچسب FDA"
+  },
+  "Ketoconazole": {
+   "cyp": [
+    "CYP3A4"
+   ],
+   "note": "مهارکننده قوی CYP3A4 — برچسب FDA"
+  },
+  "Clarithromycin": {
+   "cyp": [
+    "CYP3A4"
+   ],
+   "note": "مهارکننده قوی CYP3A4 — برچسب FDA"
+  },
+  "Verapamil": {
+   "cyp": [
+    "CYP3A4",
+    "P-gp"
+   ],
+   "note": "سوبسترا و مهارکننده CYP3A4 و P-gp — برچسب FDA"
+  },
+  "Rifampin": {
+   "cyp": [
+    "CYP3A4",
+    "CYP2C9",
+    "CYP2C19"
+   ],
+   "note": "القاکننده قوی CYP3A4/2C9/2C19 — برچسب FDA"
+  },
+  "Tacrolimus": {
+   "cyp": [
+    "CYP3A4",
+    "CYP3A5"
+   ],
+   "note": "سوبسترای CYP3A4/3A5 — برچسب FDA"
+  },
+  "Theophylline": {
+   "cyp": [
+    "CYP1A2"
+   ],
+   "note": "سوبسترای CYP1A2 — برچسب FDA"
+  }
+ },
+ "herb_effects": {
+  "greentea": {
+   "fa": "چای سبز",
+   "compounds": "ویتامین K، کاتچین‌ها (EGCG)، کافئین",
+   "effects": [
+    {
+     "kind": "pd",
+     "target": "ویتامین K",
+     "dir": "antagonize",
+     "drug_target": "Warfarin",
+     "text": "ویتامین K چای سبز با مکانیسم ضدانعقاد وارفارین تضاد دارد.",
+     "src": "PMC3025393؛ PMC9308105؛ PubMed 10332534"
+    }
+   ]
+  },
+  "licorice": {
+   "fa": "شیرین‌بیان",
+   "compounds": "اسید گلیسیریزیک / گلیسیریزین",
+   "effects": [
+    {
+     "kind": "enzyme",
+     "target": "P-gp",
+     "dir": "inhibit",
+     "text": "مهار P-gp روده‌ای و افزایش جذب دیگوکسین؛ به‌علاوه مهار 11β-HSD2 و دفع پتاسیم.",
+     "src": "PMC9941676؛ PubMed 38246526"
+    },
+    {
+     "kind": "pd",
+     "target": "پتاسیم خون",
+     "dir": "decrease",
+     "drug_target": "Digoxin",
+     "text": "افت پتاسیم قلب را به دیگوکسین حساس می‌کند.",
+     "src": "PubMed 38246526؛ PMC3498851"
+    }
+   ]
+  },
+  "stjohns": {
+   "fa": "علف چای",
+   "compounds": "هیپرفورین، هایپریسین",
+   "effects": [
+    {
+     "kind": "enzyme",
+     "target": "CYP3A4",
+     "dir": "induce",
+     "text": "هیپرفورین با فعال‌سازی PXR، CYP3A4 و P-gp را القا می‌کند و سطح داروهای سوبسترا را پایین می‌آورد.",
+     "src": "PMC7056460؛ PMC2562898"
+    },
+    {
+     "kind": "enzyme",
+     "target": "P-gp",
+     "dir": "induce",
+     "text": "القای P-gp روده‌ای؛ کاهش جذب داروهای سوبسترا.",
+     "src": "PMC7056460"
+    },
+    {
+     "kind": "enzyme",
+     "target": "CYP2C9",
+     "dir": "induce",
+     "text": "القای CYP2C9 از مسیر PXR.",
+     "src": "PMC7056460"
+    }
+   ]
+  },
+  "garlic": {
+   "fa": "سیر",
+   "compounds": "آلیسین، آجوئن",
+   "effects": [
+    {
+     "kind": "pd",
+     "target": "تجمع پلاکتی",
+     "dir": "inhibit",
+     "text": "مهار تجمع پلاکتی از مسیر COX و ترومبوکسان؛ اثر افزایشی با داروهای ضدانعقاد و ضدپلاکت.",
+     "src": "برچسب FDA وارفارین؛ Talasaz et al. 2024"
+    }
+   ]
+  },
+  "chamomile": {
+   "fa": "بابونه",
+   "compounds": "فیتوکومارین‌ها (هرنیارین، اومبلیفرون)، آپی‌ژنین",
+   "effects": [
+    {
+     "kind": "enzyme",
+     "target": "CYP1A2",
+     "dir": "inhibit",
+     "text": "مهار CYP1A2؛ مهار ضعیف CYP2C9.",
+     "src": "PMC10510223؛ PMC1435958"
+    }
+   ]
+  },
+  "caffeine": {
+   "fa": "کافئین",
+   "compounds": "کافئین",
+   "effects": [
+    {
+     "kind": "enzyme",
+     "target": "CYP1A2",
+     "dir": "substrate",
+     "text": "سوبسترای CYP1A2؛ تغییر ناگهانی مصرف، کلیرانس کلیوی لیتیوم را تغییر می‌دهد.",
+     "src": "PubMed 3338980"
+    }
+   ]
+  },
+  "ginger": {
+   "fa": "زنجبیل",
+   "compounds": "جینجرول‌ها ([6]/[8]-جینجرول)، شوگاول‌ها، پارادول",
+   "effects": [
+    {
+     "kind": "pd",
+     "target": "تجمع پلاکتی",
+     "dir": "inhibit",
+     "text": "مهار تجمع پلاکتی ناشی از اسید آراشیدونیک و مهار COX-1 در خون کامل انسان (IC50 جینجرول‌ها ۳ تا ۷ میکرومولار).",
+     "src": "Nurtjahja-Tjendraputra et al., Thromb Res 2003 — PubMed 14693173"
+    }
+   ]
+  }
+ },
+ "herb_herb": {
+  "garlic|ginger": {
+   "level": 1,
+   "title": "احتیاط — اثر افزایشی محتمل",
+   "summary": "سیر و زنجبیل هر دو تجمع پلاکتی را مهار می‌کنند (سیر از مسیر COX/ترومبوکسان، زنجبیل با مهار COX-1)؛ مصرف هم‌زمان پُردوز آن‌ها می‌تواند اثر ضدانعقادی را تشدید کند.",
+   "mech": "اشتراک مسیر فارماکودینامیک: مهار COX-1 و تجمع پلاکتی در هر دو گیاه.",
+   "evidence": "شواهد مستقیم برای ترکیب این دو گیاه با هم وجود ندارد؛ هر گیاه جداگانه در مطالعات انسانی/آزمایشگاهی ضدانعقاد پلاکتی نشان داده است.",
+   "action": "در بیمار تحت وارفارین یا داروی ضدپلاکت، مصرف پُردوز هم‌زمان سیر و زنجبیل را ثبت و علائم خونریزی را پایش کنید.",
+   "src": "سیر: برچسب FDA وارفارین؛ Talasaz et al. 2024 — زنجبیل: PubMed 14693173"
+  }
+ }
+};
 
       // ---------- rule engine (documented rules only) ----------
       var LEVELS = ['کم‌خطر در این الگو','احتیاط — پایش لازم است','خطر بالا','خطر بحرانی'];
@@ -646,7 +1829,83 @@
         greentea:'چای سبز', licorice:'شیرین‌بیان', stjohns:'علف چای', garlic:'سیر', chamomile:'بابونه', caffeine:'کافئین', ginger:'زنجبیل'
       };
 
-      function evaluate(){
+      // ---------- Arvand AI model v0.1: helpers ----------
+      var currentMode = 'dh';
+      var DRUG_FA = {};
+      MODEL_DATA.drugs.forEach(function(d){ DRUG_FA[d.en] = d.fa; });
+      var DRUGSEL_EN = {warfarin:'Warfarin', digoxin:'Digoxin', lithium:'Lithium', cyclosporine:'Cyclosporine'};
+
+      function pairLookup(obj, a, b){
+        if(obj[a+'|'+b] !== undefined) return obj[a+'|'+b];
+        if(obj[b+'|'+a] !== undefined) return obj[b+'|'+a];
+        return undefined;
+      }
+      function modelProb(pair){
+        var m = MODEL_DATA.modelA, z = m.intercept, i;
+        for(i=0;i<8;i++){ z += ((pair.features[i]-m.mean[i])/m.std[i]) * m.coef[i]; }
+        return 1/(1+Math.exp(-z));
+      }
+      function faNum(x){
+        return x.toFixed(2).replace(/[0-9]/g, function(c){ return '۰۱۲۳۴۵۶۷۸۹'[+c]; }).replace('.', '٫');
+      }
+      function faDrug(en){ return DRUG_FA[en] || en; }
+      function translateSentence(s){
+        var m;
+        if(m = s.match(/^The metabolism of (.+) can be (decreased|increased) when combined with (.+)$/))
+          return 'متابولیسم «'+faDrug(m[1])+'» در ترکیب با «'+faDrug(m[3])+'» می‌تواند '+(m[2]==='decreased'?'کاهش':'افزایش')+' یابد.';
+        if(m = s.match(/^The serum concentration of the active metabolites of (.+) can be increased when (.+) is used in combination with (.+)$/))
+          return 'غلظت سرمی متابولیت‌های فعال «'+faDrug(m[1])+'» وقتی «'+faDrug(m[2])+'» همراه با آن مصرف شود، می‌تواند افزایش یابد.';
+        if(m = s.match(/^The serum concentration of the active metabolites of (.+) can be reduced when (.+) is used in combination with (.+) resulting in a loss in efficacy\.$/))
+          return 'غلظت سرمی متابولیت‌های فعال «'+faDrug(m[1])+'» وقتی «'+faDrug(m[2])+'» همراه با آن مصرف شود، می‌تواند کاهش یابد و به از دست رفتن اثربخشی بینجامد.';
+        if(m = s.match(/^The serum concentration of (.+) can be (increased|decreased) when it is combined with (.+)$/))
+          return 'غلظت سرمی «'+faDrug(m[1])+'» در ترکیب با «'+faDrug(m[3])+'» می‌تواند '+(m[2]==='increased'?'افزایش':'کاهش')+' یابد.';
+        if(m = s.match(/^The risk or severity of adverse effects can be increased when (.+) is combined with (.+)$/))
+          return 'خطر یا شدت عوارض جانبی وقتی «'+faDrug(m[1])+'» با «'+faDrug(m[2])+'» ترکیب شود، می‌تواند افزایش یابد.';
+        if(m = s.match(/^The risk or severity of QTc prolongation can be increased when (.+) is combined with (.+)$/))
+          return 'خطر یا شدت طولانی‌شدن فاصله QTc وقتی «'+faDrug(m[1])+'» با «'+faDrug(m[2])+'» ترکیب شود، می‌تواند افزایش یابد.';
+        if(m = s.match(/^(.+) may increase the QTc-prolonging activities of (.+)$/))
+          return '«'+faDrug(m[1])+'» می‌تواند اثر طولانی‌کننده فاصله QTc داروی «'+faDrug(m[2])+'» را افزایش دهد.';
+        if(m = s.match(/^The therapeutic efficacy of (.+) can be decreased when used in combination with (.+)$/))
+          return 'اثربخشی درمانی «'+faDrug(m[1])+'» در مصرف هم‌زمان با «'+faDrug(m[2])+'» می‌تواند کاهش یابد.';
+        if(m = s.match(/^(.+) may decrease the cardiotoxic activities of (.+)$/))
+          return '«'+faDrug(m[1])+'» می‌تواند فعالیت قلب‌سمّی (کاردیوتوکسیک) «'+faDrug(m[2])+'» را کاهش دهد.';
+        return '';
+      }
+
+      // ---------- mechanism chain (drug x herb mode) ----------
+      function noChainHtml(){
+        return '<div class="layer"><h4>زنجیره مکانیسم</h4><p>برای این جفت، زنجیره مکانیسمی مستندی در منابع فاز اول ثبت نشده است.</p></div>';
+      }
+      function mechanismChainHtml(drugKey, herbKey){
+        var drugEn = DRUGSEL_EN[drugKey];
+        var herbData = MODEL_DATA.herb_effects[herbKey];
+        if(!drugEn || !herbData) return noChainHtml();
+        var enz = MODEL_DATA.enzymes[drugEn];
+        var drugFa = DRUG_FA[drugEn];
+        var chains = [];
+        herbData.effects.forEach(function(ef){
+          if(ef.kind === 'enzyme' && (ef.dir === 'induce' || ef.dir === 'inhibit') && enz && enz.cyp.indexOf(ef.target) >= 0){
+            var dirTxt = ef.dir === 'induce' ? 'القای '+ef.target : 'مهار '+ef.target;
+            var outcome = ef.dir === 'induce' ? 'سطح «'+drugFa+'» پایین می‌آید' : 'سطح «'+drugFa+'» بالا می‌رود';
+            chains.push({chain: herbData.fa+' ← '+dirTxt+' ← «'+drugFa+'» سوبسترای '+ef.target+' است ← '+outcome, text: ef.text, src: ef.src});
+          } else if(ef.kind === 'pd'){
+            var tail = null;
+            if(ef.target === 'ویتامین K' && drugEn === 'Warfarin') tail = 'اثر ضدانعقاد وارفارین تضعیف می‌شود و INR پایین می‌آید';
+            if(ef.target === 'پتاسیم خون' && drugEn === 'Digoxin') tail = 'حساسیت قلب به دیگوکسین بالا می‌رود و خطر سمیت بیشتر می‌شود';
+            if(ef.target === 'تجمع پلاکتی' && (drugEn === 'Warfarin' || drugEn === 'Clopidogrel' || drugEn === 'Aspirin')) tail = 'خطر خونریزی بالا می‌رود';
+            if(tail) chains.push({chain: herbData.fa+' ← اثر بر '+ef.target+' ← '+tail, text: ef.text, src: ef.src});
+          }
+        });
+        if(!chains.length) return noChainHtml();
+        var html = '<div class="layer"><h4>زنجیره مکانیسم — مدل شبکه‌ای گیاه × دارو</h4><p>ترکیبات فعال '+herbData.fa+': '+herbData.compounds+'</p>';
+        chains.forEach(function(c){
+          html += '<div class="chain"><b>'+c.chain+'</b>'+c.text+'<span class="src">منبع: '+c.src+'</span></div>';
+        });
+        return html + '</div>';
+      }
+
+      // ---------- drug x herb (existing dose rule engine) ----------
+      function evaluateDH(){
         var drug = document.getElementById('drugSel').value;
         var herb = document.getElementById('herbSel').value;
         var input = {
@@ -679,13 +1938,124 @@
           '<h4>سطح شواهد</h4><p>'+res.evidence+'</p>' +
           '<h4>اقدام پیشنهادی برای داروساز</h4><p>'+res.action+'</p>' +
           bulkNote +
-          '<p class="src">منابع این قاعده: '+res.src+'</p>';
+          '<p class="src">منابع این قاعده: '+res.src+'</p>' +
+          mechanismChainHtml(drug, herb);
       }
+
+      // ---------- drug x drug ----------
+      var SEV = {
+        Major:{cls:'risk-3', fa:'شدت بالا'},
+        Moderate:{cls:'risk-2', fa:'شدت متوسط'},
+        Minor:{cls:'risk-0', fa:'شدت پایین'},
+        Unknown:{cls:'risk-u', fa:'ثبت‌شده — شدت نامشخص'}
+      };
+      function evaluateDD(){
+        var a = document.getElementById('drug1Sel').value;
+        var b = document.getElementById('drug2Sel').value;
+        var panel = document.getElementById('resultPanel');
+        var title = 'نتیجه: '+DRUG_FA[a]+' × '+DRUG_FA[b];
+        if(a === b){
+          panel.innerHTML = '<h3>'+title+'</h3><span class="risk-badge risk-u">داده ناکافی — نامشخص</span><p>هر دو انتخاب یک دارو است؛ تداخل یک دارو با خودش در این مدل بررسی نمی‌شود. دو داروی متفاوت انتخاب کنید.</p>';
+          return;
+        }
+        var sev = pairLookup(MODEL_DATA.ddi, a, b);
+        var sent = pairLookup(MODEL_DATA.sentences, a, b);
+        var pair = pairLookup(MODEL_DATA.modelA_pairs, a, b);
+        var html = '<h3>'+title+'</h3>';
+        if(!sev && !pair) html += '<span class="risk-badge risk-u">داده ناکافی — نامشخص</span>';
+        html += '<div class="layer" style="border-top:0;margin-top:4px;padding-top:10px"><h4>تداخل ثبت‌شده — DDInter 1.0</h4>';
+        if(sev){
+          var s = SEV[sev];
+          html += '<span class="risk-badge '+s.cls+'">'+s.fa+' ('+sev+')</span><p>این تداخل در پایگاه DDInter 1.0 (۲۳۶٬۸۳۴ تداخل، ۱٬۸۳۳ دارو — مقاله NAR 2022) ثبت شده است.</p>';
+        } else {
+          html += '<p>این جفت در DDInter 1.0 ثبت نشده است — نبودِ ثبت به‌معنای بی‌خطر بودن نیست.</p>';
+        }
+        html += '</div>';
+        if(sent){
+          var tr = translateSentence(sent);
+          html += '<div class="layer"><h4>جمله مکانیسم — DDIMDL</h4><p class="sentence-en">'+sent+'</p>'+(tr ? '<p>'+tr+'</p>' : '')+'</div>';
+        }
+        html += '<div class="layer"><h4>مدل هوش مصنوعی اروند v0.1</h4>';
+        if(pair){
+          var p = modelProb(pair);
+          html += '<p>احتمال تداخل از نگاه مدل: <b>'+faNum(p)+'</b></p>' +
+            '<p>مدل: رگرسیون لجستیک آموزش‌دیده روی دیتاست ZhangDDI (۵۴۸ دارو، ۴۸٬۵۸۴ تداخل DrugBank) — اعتبارسنجی ۵-fold: AUC ‏۰٫۶۹۹، دقت ۰٫۶۹۱، یادآوری ۰٫۲۱۹</p>' +
+            '<p class="model-warn">این مدل پایه (baseline) است و در آستانه ۰٫۵ حدود ۷۸٪ تداخل‌های واقعی را از دست می‌دهد؛ پس احتمال پایین مدل هرگز به‌معنای بی‌خطر بودن نیست و نتیجه این بخش تابع جست‌وجوی DDInter است، نه جایگزین آن.</p>';
+        } else {
+          html += '<p>این جفت خارج از فضای آموزشی مدل است (مدل فقط ۸ دارو را پوشش می‌دهد)؛ نتیجه بر پایه DDInter و منابع بالینی است.</p>';
+        }
+        html += '</div>';
+        if(!sev && !pair){
+          html += '<div class="layer"><p>برای این جفت، نه در DDInter 1.0 رکوردی ثبت شده و نه مدل آن را پوشش می‌دهد؛ اروند نبودِ داده را «بی‌خطر» حساب نمی‌کند و این ترکیب برای بررسی دستی به پنل داروسازان بالینی ارجاع می‌شود.</p></div>';
+        }
+        panel.innerHTML = html;
+      }
+
+      // ---------- herb x herb ----------
+      function evaluateHH(){
+        var a = document.getElementById('herb1Sel').value;
+        var b = document.getElementById('herb2Sel').value;
+        var panel = document.getElementById('resultPanel');
+        var title = 'نتیجه: '+NAMES[a]+' × '+NAMES[b];
+        if(a === b){
+          panel.innerHTML = '<h3>'+title+'</h3><span class="risk-badge risk-u">داده ناکافی — نامشخص</span><p>هر دو انتخاب یک گیاه است؛ تداخل یک گیاه با خودش در این مدل بررسی نمی‌شود. دو گیاه متفاوت انتخاب کنید.</p>';
+          return;
+        }
+        var rec = pairLookup(MODEL_DATA.herb_herb, a, b);
+        if(rec){
+          panel.innerHTML =
+            '<h3>'+title+'</h3>' +
+            '<span class="risk-badge risk-1">'+rec.title+'</span>' +
+            '<p>'+rec.summary+'</p>' +
+            '<h4>مکانیسم</h4><p>'+rec.mech+'</p>' +
+            '<h4>سطح شواهد</h4><p>'+rec.evidence+'</p>' +
+            '<h4>اقدام پیشنهادی برای داروساز</h4><p>'+rec.action+'</p>' +
+            '<p class="src">منابع این قاعده: '+rec.src+'</p>';
+          return;
+        }
+        panel.innerHTML =
+          '<h3>'+title+'</h3>' +
+          '<span class="risk-badge risk-u">داده ناکافی — نامشخص</span>' +
+          '<p>برای ترکیب «'+NAMES[a]+' + '+NAMES[b]+'» در پایگاه قواعد مستند فاز اول اروند، داده بالینی کافی وجود ندارد.</p>' +
+          '<h4>چرا داده نیست؟</h4><p>برای تداخل گیاه با گیاه تقریباً هیچ جدول آماده‌ای در دنیا وجود ندارد (نزدیک‌ترین منبع، فرمولاسیون‌های چندگیاهی IMPPAT است که هنوز برای اروند آماده نشده)؛ اروند تا زمان آماده‌شدن داده، نبودِ داده را «بی‌خطر» حساب نمی‌کند.</p>' +
+          '<h4>اقدام پیشنهادی برای داروساز</h4><p>این ترکیب برای بررسی دستی به پنل داروسازان بالینی ارجاع می‌شود و تا زمان ممیزی، احتیاط بالینی توصیه می‌شود.</p>';
+      }
+
+      // ---------- mode dispatch + tabs ----------
+      function evaluate(){
+        if(currentMode === 'dd') return evaluateDD();
+        if(currentMode === 'hh') return evaluateHH();
+        return evaluateDH();
+      }
+      function setMode(mode){
+        currentMode = mode;
+        var btns = document.querySelectorAll('#modeTabs button');
+        for(var i=0;i<btns.length;i++) btns[i].setAttribute('aria-pressed', btns[i].dataset.mode===mode ? 'true' : 'false');
+        document.getElementById('pairDH').hidden = mode !== 'dh';
+        document.getElementById('pairDD').hidden = mode !== 'dd';
+        document.getElementById('pairHH').hidden = mode !== 'hh';
+        var doseFields = document.querySelectorAll('.dose-field');
+        for(var j=0;j<doseFields.length;j++) doseFields[j].style.display = mode === 'dh' ? '' : 'none';
+        evaluate();
+      }
+      document.getElementById('modeTabs').addEventListener('click', function(e){
+        var btn = e.target.closest('button'); if(!btn) return;
+        setMode(btn.dataset.mode);
+      });
+
+      // populate drug x drug selects from MODEL_DATA (22 drugs)
+      (function(){
+        var opts = '';
+        MODEL_DATA.drugs.forEach(function(d){ opts += '<option value="'+d.en+'">'+d.fa+' ('+d.en+')</option>'; });
+        var s1 = document.getElementById('drug1Sel'), s2 = document.getElementById('drug2Sel');
+        s1.innerHTML = opts; s2.innerHTML = opts;
+        s1.value = 'Warfarin'; s2.value = 'Amiodarone';
+      })();
 
       document.getElementById('checkForm').addEventListener('submit', function(e){
         e.preventDefault(); evaluate();
       });
-      ['drugSel','herbSel'].forEach(function(id){
+      ['drugSel','herbSel','drug1Sel','drug2Sel','herb1Sel','herb2Sel'].forEach(function(id){
         document.getElementById(id).addEventListener('change', evaluate);
       });
       evaluate();

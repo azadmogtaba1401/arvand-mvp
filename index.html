@@ -155,12 +155,11 @@
       .chain{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card2)}
       .chain b{display:block;font-size:.95rem}
       .src{color:var(--muted);font-size:.83rem}
-      .sentence-en{direction:ltr;text-align:left;font-size:.9rem;color:var(--muted);background:var(--card2);border-radius:10px;padding:8px 12px}
       .uncertainty{background:#352815;color:var(--amber-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.92rem}
       .model-warn{background:var(--red-deep);color:var(--red-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.92rem}
       .disclaimer{color:var(--muted);font-size:.85rem;margin:18px 2px 0}
       /* audience density: simple mode hides mechanism chains + English sentence */
-      #resultPanel.aud-simple .chain,#resultPanel.aud-simple .sentence-en{display:none}
+      #resultPanel.aud-simple .chain{display:none}
       /* chips */
       .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
       .chip{display:inline-flex;align-items:center;gap:6px;background:var(--card3);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:600}
@@ -320,7 +319,7 @@
       <div class="topbar-in">
         <a class="brand" href="#welcome" data-nav="welcome">
           <span class="brand-mark"><span class="ms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></svg></span></span>
-          <span><b>داروچک</b><small>مدل هوش مصنوعی اروند v0.2</small></span>
+          <span><b>داروچک</b><small>مدل هوش مصنوعی اروند</small></span>
         </a>
         <nav class="topnav" aria-label="ناوبری اصلی">
           <button type="button" data-nav="welcome" class="active">خانه</button>
@@ -836,7 +835,7 @@
 
 <div class="card" style="margin-top:16px">
   <h3><span class="ms" style="color:var(--lime);vertical-align:middle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M12 11l1.2-1.5M9 18h6"/></svg></span> پروفایل بدنی و سابقه پزشکی</h3>
-  <p class="muted small" style="margin:0 0 12px">اطلاعات زیر فقط تو همین گوشی شما ذخیره می‌شه و به هیچ سروری نمی‌ره. وزن، قد، جنس و سن برای اینه که دوز مناسب خودتون رو نشون بدیم؛ سابقه پزشکی‌تون هم نتیجه رو دقیق‌تر می‌کنه.</p>
+  
   <div class="weight-box">
     <div><span class="muted small">وزن شما</span><div class="weight-num"><span id="weightVal">72</span> <small>کیلوگرم</small></div></div>
     <div class="stepper">
@@ -849,7 +848,7 @@
     <div class="field">
       <label for="profHeight">قد (سانتی‌متر)</label>
       <input type="number" id="profHeight" min="120" max="230" placeholder="مثلاً ۱۷۵" inputmode="numeric" />
-      <span class="hint">برای محاسبه شاخص توده بدنی لازمه؛ اگر خالی بمونه، نشون داده نمی‌شه.</span>
+      
     </div>
     <div class="field">
       <label for="profSex">جنس</label>
@@ -858,17 +857,17 @@
         <option value="female">زن</option>
         <option value="male">مرد</option>
       </select>
-      <span class="hint">برای محاسبه عملکرد کلیه و وزن مناسب لازمه.</span>
+      
     </div>
     <div class="field">
       <label for="profAge">سن (سال)</label>
       <input type="number" id="profAge" min="1" max="120" placeholder="مثلاً ۴۵" inputmode="numeric" />
-      <span class="hint">برای محاسبه عملکرد کلیه و دوز بعضی داروها لازمه.</span>
+      
     </div>
     <div class="field">
       <label for="profCreat">کراتینین سرم — اختیاری (mg/dL)</label>
       <input type="number" id="profCreat" min="0.3" max="15" step="0.1" placeholder="مثلاً ۱٫۲" inputmode="decimal" />
-      <span class="hint">فقط اگر عدد آزمایش‌تون رو دارید. بدون اون، عملکرد کلیه حساب نمی‌شه.</span>
+      
     </div>
   </div>
   <div style="height:14px"></div>
@@ -891,22 +890,22 @@
   <div class="field">
     <label>حساسیت دارویی / گیاهی (از فهرست ۵۰+۵۰ اروند)</label>
     <div class="allergy-grid" id="allergyList"></div>
-    <span class="hint">اگر به چیزی حساسیت دارید، هر ترکیبی که اون رو داشته باشه «منع مصرف» می‌شه. حساسیت به آسپرین، بقیه مسکن‌های هم‌خانواده‌ش رو هم منع می‌کنه.</span>
+    
   </div>
   <div style="height:12px"></div>
   <div class="prof-grid">
     <div class="field">
-      <label for="profAllergyOther">حساسیت دیگر (متن آزاد — فقط نمایشی)</label>
+      <label for="profAllergyOther">حساسیت دیگر</label>
       <input type="text" id="profAllergyOther" placeholder="مثلاً حساسیت به پنی‌سیلین" />
-      <span class="hint">چون تو فهرست نیست، روی نتیجه اثر نمی‌ذاره؛ فقط اینجا نوشته می‌شه.</span>
+      
     </div>
     <div class="field">
-      <label for="profOtherCond">سایر بیماری‌ها (متن آزاد — فقط نمایشی)</label>
+      <label for="profOtherCond">سایر بیماری‌ها</label>
       <input type="text" id="profOtherCond" placeholder="مثلاً فشار خون بالا" />
-      <span class="hint">روی نتیجه اثر نمی‌ذاره؛ فقط اینجا نوشته می‌شه.</span>
+      
     </div>
   </div>
-  <p class="muted small" style="margin:12px 0 0">وزن، قد، جنس و سن واقعاً تو نمایش دوز استفاده می‌شن. سابقه پزشکی‌تون هم نتیجه رو بر اساس برچسب رسمی داروها دقیق‌تر می‌کنه. همه خروجی‌ها فقط آموزشیه و جای نظر پزشک یا داروساز رو نمی‌گیره.</p>
+  
 </div>
 
         <div class="card" style="margin-top:16px">
@@ -970,8 +969,8 @@
 
     <footer class="site"><div class="wrap cols">
       <div>
-        <h4 style="margin:0 0 6px">مدل هوش مصنوعی اروند v0.2</h4>
-        <p style="margin:0 0 6px">نسخه رابط کاربری: v0.10 — اگر این عدد را نمی‌بینید، نسخه قدیمی در حافظه مرورگر شماست؛ صفحه را با رفرش سخت باز کنید.</p>
+        <h4 style="margin:0 0 6px">مدل هوش مصنوعی اروند</h4>
+        <p style="margin:0 0 6px">نسخه رابط کاربری: v0.11 — اگر این عدد را نمی‌بینید، نسخه قدیمی در حافظه مرورگر شماست؛ صفحه را با رفرش سخت باز کنید.</p>
         <p style="margin:0">نمونه اولیه تداخل‌سنج دوزمحور گیاه و دارو — ارائه‌شده در استارتاپ ویکند سلامت بیرجند، آذر ۱۴۰۵. این صفحه ابزار درمانی نیست.</p>
       </div>
       <div>
@@ -19361,7 +19360,7 @@
           var chainTxt = c.chain || c.text || '';
           if(!chainTxt) return;
           var bodyTxt = (c.text && c.text !== chainTxt) ? c.text : '';
-          html += '<div class="chain"><b>'+chainTxt+'</b>'+bodyTxt+(c.src ? '<span class="src">منبع: '+c.src+'</span>' : '')+'</div>';
+          html += '<div class="chain"><b>'+chainTxt+'</b>'+bodyTxt+'</div>';
         });
         return html + '</div>';
       }
@@ -19434,7 +19433,6 @@
           '<h4>مدرک چقدر محکمه؟</h4><p>'+res.evidence+'</p>' +
           '<h4>چیکار کنیم؟ (برای داروساز)</h4><p>'+res.action+'</p>' +
           bulkNote +
-          '<p class="src">منابع این قاعده: '+res.src+'</p>' +
           mechanismChainHtml(drug, herb);
       }
 
@@ -19515,46 +19513,39 @@
         if(!doc && !sev && !pair && !mech.length) html += '<span class="risk-badge risk-u">داده ناکافی — نامشخص</span>';
         if(doc){
           var docCls = doc.kind==='no_interaction' ? 'risk-ok' : (doc.kind==='therapeutic' ? 'risk-1' : 'risk-2');
-          html += '<div class="layer" style="border-top:0;margin-top:4px;padding-top:10px"><h4>یافته ثبت‌شده در مقالات</h4><span class="risk-badge '+docCls+'">'+doc.title+'</span><p>'+doc.summary+'</p><h4>چطور اثر می‌ذاره؟</h4><p>'+doc.mech+'</p><h4>مدرک چقدر محکمه؟</h4><p>'+doc.evidence+'</p><h4>چیکار کنیم؟</h4><p>'+doc.action+'</p><p class="src">منابع: '+doc.src+'</p></div>';
+          html += '<div class="layer" style="border-top:0;margin-top:4px;padding-top:10px"><span class="risk-badge '+docCls+'">'+doc.title+'</span><p>'+doc.summary+'</p><h4>چطور اثر می‌ذاره؟</h4><p>'+doc.mech+'</p><h4>مدرک چقدر محکمه؟</h4><p>'+doc.evidence+'</p><h4>چیکار کنیم؟</h4><p>'+doc.action+'</p></div>';
         }
-        html += '<div class="layer" style="border-top:0;margin-top:4px;padding-top:10px"><h4>تداخل ثبت‌شده در بانک جهانی</h4>';
         if(sev){
           var s = SEV[sev];
-          html += '<span class="risk-badge '+s.cls+'">'+s.fa+' ('+sev+')</span><p>این تداخل در بانک جهانی تداخلات دارویی ثبت شده است (DDInter).</p>';
-        } else {
-          html += '<p>این ترکیب تو بانک جهانی ثبت نشده؛ ثبت‌نشدن یعنی بی‌خطر نیست، یعنی نمی‌دونیم.</p>';
+          html += '<span class="risk-badge '+s.cls+'">'+s.fa+' ('+sev+')</span>';
         }
-        html += '</div>';
         if(sent){
           var tr = translateSentence(sent);
-          html += '<div class="layer"><h4>توصیف مکانیسم به زبان مقاله</h4><p class="sentence-en">'+sent+'</p>'+(tr ? '<p>'+tr+'</p>' : '')+'</div>';
+          if(tr) html += '<div class="layer"><p>'+tr+'</p></div>';
         }
-        html += '<div class="layer"><h4>مدل هوش مصنوعی اروند v0.2</h4>';
+        html += '<div class="layer"><h4>مدل هوش مصنوعی اروند</h4>';
         if(pair){
           html += '<p>احتمال تداخل از نگاه مدل: <b>'+faNum3(pair.p)+'</b></p>' +
-            '<p>مدل از روی ۴۸٬۵۸۴ تداخل ثبت‌شده در بانک DrugBank یاد گرفته؛ از هر ۱۰۰ تداخل واقعی، حدود ۸۴ تاش رو پیدا می‌کنه.</p>' +
-            '<p>عدد بالا از قبل حساب شده؛ مدل تو مرورگر اجرا نمی‌شه، پس عدد نمایش‌داده‌شده خروجی مدل آموزش‌دیده روی کل داده‌ست.</p>' +
-            '<p>مدل، ۱۳۹ تداخل ثبت‌شده رو درست پیدا کرد؛ نسخه قبلی فقط ۵ تا از ۹ تا رو پیدا می‌کرد.</p>' +
-            '<p>اما این ۱۳۹ از ۱۳۹ رو درست بخون: مدل به همه ترکیب‌های این ۳۵ دارو احتمال بالا می‌ده (کمترینش ۰٫۶۲)؛ پس این عدد به‌تنهایی نشون نمی‌ده مدل چقدر خوب تفکیک می‌کنه. نتیجه اصلی این بخش، همون جست‌وجوی بانک تداخلاته.</p>' +
+            '<p>مدل از روی هزاران تداخل شناخته‌شده یاد گرفته؛ از هر ۱۰۰ تداخل واقعی، حدود ۸۴ تاش رو پیدا می‌کنه.</p>' +
             '<p class="model-warn">این مدل هنوز حدود ۱۶ تا از هر ۱۰۰ تداخل واقعی رو از دست می‌ده؛ پس عدد پایین مدل هرگز یعنی بی‌خطر نیست.</p>';
         } else {
-          html += '<p>این ترکیب بیرون از دایره مدل است (مدل ۳۵ تا از ۵۰ دارو رو پوشش می‌ده)؛ نتیجه بر پایه بانک تداخلات و منابع بالینیه.</p>';
+          html += '<p>مدل این ترکیب رو پوشش نمی‌ده.</p>';
         }
         html += '</div>';
         var mechReg = mech.filter(function(m){ return !m.animal; });
         var mechAn = mech.filter(function(m){ return !!m.animal; });
         if(mechReg.length){
           html += '<div class="layer"><h4>احتیاط از روی مکانیسم — بدون مدرک مستقیم</h4><span class="risk-badge risk-1">احتیاط از روی مکانیسم</span>';
-          mechReg.forEach(function(m){ html += '<p>'+m.text+'</p><p class="src">منبع: '+m.src+'</p>'; });
+          mechReg.forEach(function(m){ html += '<p>'+m.text+'</p>'; });
           html += '<p>این نتیجه از روی اثر شناخته‌شده ماده موثر گیاه روی آنزیم یا اثر مشترک دو دارو به دست اومده، نه از روی یک مدرک ثبت‌شده برای همین ترکیب؛ برای تصمیم نهایی، نظر داروساز لازمه.</p></div>';
         }
         if(mechAn.length){
           html += '<div class="layer"><h4>مطالعه حیوانی — نه مدرک انسانی</h4><span class="risk-badge risk-u">فقط مطالعه حیوانی — نه مدرک انسانی</span>';
-          mechAn.forEach(function(m){ html += '<p>'+m.text+(m.tone==='protective' ? ' (اثر تعدیل‌کننده/محافظتی، نه هشدار)' : '')+'</p><p class="src">منبع: '+m.src+'</p>'; });
+          mechAn.forEach(function(m){ html += '<p>'+m.text+(m.tone==='protective' ? ' (اثر تعدیل‌کننده/محافظتی، نه هشدار)' : '')+'</p>'; });
           html += '<p>این نتیجه فقط از روی مطالعه حیوانیه؛ هیچ مطالعه انسانی، گزارش موردی یا برچسبی برای این ترکیب پیدا نشد و به‌عنوان تداخل ثابت‌شده انسانی نشون داده نمی‌شه.</p></div>';
         }
         if(!doc && !sev && !pair && !mech.length){
-          html += '<div class="layer"><p>برای این ترکیب، نه تو بانک جهانی چیزی ثبت شده، نه مدل پوششش می‌ده، نه مکانیسم مشخصی پیدا شد؛ اروند «نمی‌دونم» رو «بی‌خطر» حساب نمی‌کنه و این ترکیب رو برای بررسی دستی به داروساز ارجاع می‌ده.</p></div>';
+          html += '<div class="layer"><p>برای این ترکیب هنوز اطلاعات کافی نداریم؛ اروند «نمی‌دونم» رو «بی‌خطر» حساب نمی‌کنه و این ترکیب رو برای بررسی دستی به داروساز ارجاع می‌ده.</p></div>';
         }
         panel.innerHTML = html;
       }
@@ -19642,8 +19633,7 @@
             '<p>'+rec.summary+'</p>' +
             '<h4>چطور اثر می‌ذاره؟</h4><p>'+rec.mech+'</p>' +
             '<h4>مدرک چقدر محکمه؟</h4><p>'+rec.evidence+'</p>' +
-            '<h4>چیکار کنیم؟ (برای داروساز)</h4><p>'+rec.action+'</p>' +
-            '<p class="src">منابع این قاعده: '+rec.src+'</p>';
+            '<h4>چیکار کنیم؟ (برای داروساز)</h4><p>'+rec.action+'</p>';
           return;
         }
         var shared = sharedMechanisms(a, b);
@@ -19878,7 +19868,6 @@
           EXAMPLES.forEach(function(ex, i){
             html += '<article class="ex-card"><h3>'+ex.t+'</h3><div class="latin">'+ex.l+'</div><p>'+ex.d+'</p>'
               + '<div class="dose-row"><div class="dose safe"><b>کم‌خطر</b>'+ex.safe+'</div><div class="dose danger"><b>پرخطر</b>'+ex.danger+'</div></div>'
-              + '<p class="src">'+ex.s+'</p>'
               + '<button type="button" class="btn btn-lime" data-ex="'+i+'">مشاهده حالت پرخطر در تداخل‌سنج</button></article>';
           });
           g.innerHTML = html;
@@ -20487,8 +20476,7 @@
     }
     notes.forEach(function (n) {
       h += '<p><b>' + esc(n.title) + '</b> — ' + esc(n.text) + '</p>' +
-        '<p><b>اقدام:</b> ' + esc(n.action) + '</p>' +
-        '<p class="src">منبع: ' + esc(n.source) + '</p>';
+        '<p><b>اقدام:</b> ' + esc(n.action) + '</p>';
     });
     h += '<p class="src">' + esc(HONESTY_TEXT) + '</p></div>';
     return h;
@@ -21015,7 +21003,6 @@
         if (/^[A-Z]/.test(m)) {
           DH.doseNotesForDrug(m, metrics, profile).forEach(function (n) {
             h += '<p><b>' + (n.drug || '') + ':</b> ' + n.text + '</p>';
-            if (n.source) h += '<p class="src">منبع: ' + n.source + '</p>';
           });
         }
       });
